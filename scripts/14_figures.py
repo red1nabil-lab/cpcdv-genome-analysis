@@ -323,7 +323,10 @@ for i in range(len(hosts)):
         if M[i, j] > 0:
             ax.text(j, i, int(M[i, j]), ha="center", va="center", fontsize=6.8,
                     color="white" if M[i, j] > M.max() * 0.25 else INK)
-ABBR = {"Arabian Peninsula": "Arabian\nPen."}
+# Panel a spells "Arabian Peninsula" in full, so panel b abbreviated it to
+# "Arabian Pen." on the shared subregion axis. Raised at review; both panels
+# now use the same wrapped label.
+ABBR = {"Arabian Peninsula": "Arabian\nPeninsula"}
 ax.set_xticks(range(len(subs2)))
 ax.set_xticklabels([ABBR.get(s, s.replace(" ", "\n")) for s in subs2], fontsize=6.2)
 ax.set_yticks(range(len(hosts))); ax.set_yticklabels(hosts, fontsize=7)

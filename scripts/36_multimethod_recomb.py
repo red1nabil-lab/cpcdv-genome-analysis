@@ -199,7 +199,12 @@ with open(out, "w", newline="", encoding="utf-8-sig") as fh:
     w_ = csv.DictWriter(fh, fieldnames=list(res[0].keys()))
     w_.writeheader(); w_.writerows(res)
 print(f"\nwrote {out}")
+# The candidate-level GPD count was printed but never stored, so the figure quoted
+# in the manuscript could not be traced back to a saved record. It is recorded now.
+sig_cand_gpd = sum(1 for r in done if float(r["p_perm"]) < thr_cand)
+print(f"  significant with GPD p under the candidate correction: {sig_cand_gpd}")
 json.dump({"maxchi_sig_empirical_candidate_bonferroni": sig_cand_empirical,
+           "maxchi_sig_gpd_candidate_bonferroni": sig_cand_gpd,
            "maxchi_sig_gpd_triplet_bonferroni": sig_gpd,
            "n_at_permutation_floor": len(atfloor)},
           open(os.path.join(AN, "36_maxchi_no_gpd.json"), "w"), indent=1)

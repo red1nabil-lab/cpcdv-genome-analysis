@@ -44,9 +44,14 @@ REGIONS = [
     ("V2 / capsid protein",            [(519, 1264)]),
     ("SIR (small intergenic region)",  [(1264, 1437)]),
     ("C1 / RepA",                      [(1650, 2632)]),
-    ("C1:C2 / Rep (spliced)",          [(1437, 2632)]),
+    # The spliced Rep product is the two exons joined. It was previously defined as
+    # the single contiguous interval 1437-2632, which also swept in the 86-column
+    # intron (1859-1945) and so did not equal the sum of its own exon rows
+    # (1091 vs 414+591 sites; 502 vs 193+260 segregating). Corrected after review.
+    ("C1:C2 / Rep (spliced)",          [(1437, 1859), (1945, 2632)]),
     ("Rep exon 1",                     [(1437, 1859)]),
     ("Rep exon 2",                     [(1945, 2632)]),
+    ("Rep intron",                     [(1859, 1945)]),
 ]
 
 def cols_of(blocks):

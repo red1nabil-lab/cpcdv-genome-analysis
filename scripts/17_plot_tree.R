@@ -49,13 +49,16 @@ dat$strain_grp <- ifelse(dat$strain %in% topS, paste("strain", dat$strain),
                   ifelse(dat$strain == "unassigned", "unassigned", "other strain"))
 lev <- c(paste("strain", topS), "other strain", "unassigned")
 dat$strain_grp <- factor(dat$strain_grp, levels = lev)
+# "#008300" was too close to "#1baf7a" for the two greens to be told apart,
+# and orange/green was the worst pair in the palette under protanopia. Brown
+# separates from both. Raised at review.
 CAT <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4",
-         "#008300", "#6250d6")
+         "#8a4b2a", "#6250d6")
 cols <- setNames(c(CAT[seq_along(topS)], "#b8b7b1", "#6b6a66"), lev)
 
 REG <- c("East Africa" = "#2a78d6", "South Asia" = "#eb6834",
          "West Asia" = "#1baf7a", "North Africa" = "#eda100",
-         "Arabian Peninsula" = "#e87ba4", "West Africa" = "#008300",
+         "Arabian Peninsula" = "#e87ba4", "West Africa" = "#8a4b2a",
          "Southern Africa" = "#6250d6")
 
 # Two panels of the same tree, rather than one tree carrying a ring as well:
@@ -63,8 +66,8 @@ REG <- c("East Africa" = "#2a78d6", "South Asia" = "#eb6834",
 # both strain H and East Africa).
 base_theme <- theme(
   legend.position = "bottom",
-  legend.key.size = unit(7, "pt"),
-  legend.text = element_text(size = 6.2, colour = "#0b0b0b"),
+  legend.key.size = unit(8, "pt"),
+  legend.text = element_text(size = 7.2, colour = "#0b0b0b"),
   legend.margin = margin(0, 0, 0, 0),
   legend.box.margin = margin(-8, 0, 0, 0),
   plot.title = element_text(size = 9, colour = "#0b0b0b", hjust = 0),
@@ -81,7 +84,7 @@ mk <- function(var, values, title, nrow, support = FALSE) {
                      shape = 16, size = 0.45, colour = "#52514e")
   }
   g <- g %<+% dat
-  g + geom_tippoint(aes(colour = .data[[var]]), size = 1.1, stroke = 0) +
+  g + geom_tippoint(aes(colour = .data[[var]]), size = 1.5, stroke = 0) +
     scale_colour_manual(values = values, name = NULL, na.translate = FALSE) +
     guides(colour = guide_legend(nrow = nrow, byrow = TRUE,
                                  override.aes = list(size = 1.9))) +
@@ -106,9 +109,9 @@ comb <- try({
 if (inherits(comb, "try-error")) comb <- pa
 
 ggsave(sprintf("figures/Fig_S5_phylogeny_%s.pdf", tag), comb,
-       width = 7.4, height = 3.0)
+       width = 7.2, height = 4.2)
 ggsave(sprintf("figures/Fig_S5_phylogeny_%s.png", tag), comb,
-       width = 7.4, height = 3.0, dpi = 300)
+       width = 7.2, height = 4.2, dpi = 600)
 cat("wrote figures/Fig_S5_phylogeny_", tag, "\n", sep = "")
 
 # ---- how well do strains form clades? -----------------------------------

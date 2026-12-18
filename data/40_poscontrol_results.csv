@@ -1,0 +1,241 @@
+﻿name,kind,design,parent1,parent2,parent_pid,true_bp1,true_bp2,minor_fragment_len,n_substitutions,called_significant,maxchi,p_bonferroni,p_method,inferred_bp,bp_error,inferred_parent1,inferred_parent2,parents_recovered,called_significant_fixed,log10_p_fixed,p_method_fixed
+SIM0001,recombinant,one_breakpoint,KM377668,LN865158,92.352,789,,2040,,False,105.366,1.0,floor (GPD failed),1140,351,FR687960,KM229911,0,True,-19.32,"GPD, shape pinned to 0"
+SIM0002,recombinant,one_breakpoint,KY047533,KF692356,79.686,516,,2313,,False,518.0,1.0,floor (GPD failed),517,1,KF692356,KY047532,1,True,-99.45,"GPD, shape pinned to 0"
+SIM0003,recombinant,one_breakpoint,KM229800,KM229788,88.898,1376,,1453,,True,269.029,1.279209664436302e-07,GPD tail fit,1376,0,KM229788,KM229793,1,True,-11.88,GPD tail fit
+SIM0004,recombinant,one_breakpoint,KM229842,KY676352,88.083,768,,2061,,True,275.571,3.038545001157081e-07,GPD tail fit,705,63,KC172676,KY676352,1,True,-11.51,GPD tail fit
+SIM0005,recombinant,one_breakpoint,MZ285898,MN699955,89.891,1805,,1024,,False,161.222,1.0,floor (GPD failed),1853,48,KC172666,MZ285898,1,True,-23.95,"GPD, shape pinned to 0"
+SIM0006,recombinant,one_breakpoint,KM229809,JF831148,88.249,2182,,647,,True,279.956,1.7134920204174034e-11,GPD tail fit,2186,4,AM849097,KM229809,1,True,-15.76,GPD tail fit
+SIM0007,recombinant,one_breakpoint,KM229770,KM229863,88.57,1460,,1369,,True,289.0,1.9927411402155862e-13,GPD tail fit,1470,10,KM229770,KM229897,1,True,-17.69,GPD tail fit
+SIM0008,recombinant,one_breakpoint,JF831148,KM229874,88.318,2114,,715,,False,328.0,1.0,floor (GPD failed),2171,57,JF831148,KM229912,1,True,-52.08,"GPD, shape pinned to 0"
+SIM0009,recombinant,one_breakpoint,LN865161,JX183063,91.925,937,,1892,,False,174.121,1.0,floor (GPD failed),1158,221,FR687960,KM229911,0,True,-35.09,"GPD, shape pinned to 0"
+SIM0010,recombinant,one_breakpoint,MW407988,KM229862,88.365,1445,,1384,,False,253.799,1.0,floor (GPD failed),1454,9,KM229912,MW407988,1,True,-55.67,"GPD, shape pinned to 0"
+SIM0011,recombinant,one_breakpoint,KM229863,KC172660,88.36,1344,,1485,,False,296.0,1.0,floor (GPD failed),1363,19,KC172660,KM229863,2,True,-68.76,"GPD, shape pinned to 0"
+SIM0012,recombinant,one_breakpoint,AM933134,MW407988,86.056,1590,,1239,,True,356.0,1.8007410570924772e-26,GPD tail fit,1630,40,AM933134,MW407988,2,True,-30.74,GPD tail fit
+SIM0013,recombinant,one_breakpoint,KT634301,KC172661,82.341,1933,,896,,False,435.432,1.0,floor (GPD failed),1936,3,FR687959,KT634301,1,True,-78.65,"GPD, shape pinned to 0"
+SIM0014,recombinant,one_breakpoint,MK641863,KC172658,90.257,563,,2266,,False,236.672,1.0,floor (GPD failed),567,4,KC172658,KC172666,1,True,-38.15,"GPD, shape pinned to 0"
+SIM0015,recombinant,one_breakpoint,KC172667,KM229872,88.286,2385,,444,,False,360.965,1.0,floor (GPD failed),2418,33,KC172667,KM229910,1,True,-40.62,"GPD, shape pinned to 0"
+SIM0016,recombinant,one_breakpoint,KM229854,KC172679,89.988,2252,,577,,True,255.0,1.3899018375431268e-13,GPD tail fit,2261,9,KC172679,KM229854,2,True,-17.85,GPD tail fit
+SIM0017,recombinant,one_breakpoint,OR360839,KY676351,83.327,1915,,914,,True,411.254,3.1032083447187053e-15,GPD tail fit,1918,3,HE864164,OR360839,1,True,-19.5,GPD tail fit
+SIM0018,recombinant,one_breakpoint,PQ227336,KF632712,86.531,1389,,1440,,False,310.428,1.0,floor (GPD failed),1389,0,FR687960,PQ227336,1,True,-67.69,"GPD, shape pinned to 0"
+SIM0019,recombinant,one_breakpoint,KT719390,KM229849,88.064,366,,2463,,True,282.113,1.4332412624647937e-23,GPD tail fit,389,23,AM849097,KM229849,1,True,-27.83,GPD tail fit
+SIM0020,recombinant,one_breakpoint,KX580024,KM229891,87.721,738,,2091,,True,298.667,1.7865881491041886e-13,GPD tail fit,769,31,FR687959,KM229891,1,True,-17.74,GPD tail fit
+SIM0021,recombinant,one_breakpoint,KC172673,KM229877,88.74,1203,,1626,,False,286.0,1.0,floor (GPD failed),1212,9,KC172673,KM229877,2,True,-60.44,"GPD, shape pinned to 0"
+SIM0022,recombinant,one_breakpoint,KM229832,AM933135,89.377,566,,2263,,True,271.0,2.4923526872693017e-22,GPD tail fit,572,6,AM933135,KM229832,2,True,-26.59,GPD tail fit
+SIM0023,recombinant,one_breakpoint,KM229826,KM229843,96.639,750,,2079,,True,80.794,1.5451263842238005e-22,GPD tail fit,1254,504,KC172678,KM229911,0,True,-26.8,GPD tail fit
+SIM0024,recombinant,one_breakpoint,LN865162,KC172662,86.609,1111,,1718,,False,316.375,1.0,floor (GPD failed),1119,8,FR687960,KC172662,1,True,-74.04,"GPD, shape pinned to 0"
+SIM0025,recombinant,one_breakpoint,KM229879,KM229843,96.6,786,,2043,,True,80.794,0.0022669502418502015,GPD tail fit,1254,468,KC172678,KM229911,0,True,-7.64,GPD tail fit
+SIM0026,recombinant,one_breakpoint,KM229798,KM229841,98.359,1156,,1673,,False,137.399,1.0,floor (GPD failed),1820,664,KC172676,KM229910,0,True,-24.1,"GPD, shape pinned to 0"
+SIM0027,recombinant,one_breakpoint,MK641862,KM229807,88.596,394,,2435,,False,277.248,1.0,floor (GPD failed),395,1,KC172666,KM229807,1,True,-52.73,"GPD, shape pinned to 0"
+SIM0028,recombinant,one_breakpoint,KM229829,KM229839,98.007,459,,2370,,False,128.247,1.0,floor (GPD failed),1820,1361,KC172676,KM229910,0,True,-28.09,"GPD, shape pinned to 0"
+SIM0029,recombinant,one_breakpoint,KM229911,JF831147,94.259,1397,,1432,,True,185.235,1.6348319777241645e-13,GPD tail fit,1224,173,JF831147,KC172679,1,True,-17.78,GPD tail fit
+SIM0030,recombinant,one_breakpoint,KY047533,KM229876,81.191,1930,,899,,True,492.0,1.481704928265099e-20,GPD tail fit,1933,3,KM229912,KY047532,0,True,-24.82,GPD tail fit
+SIM0031,recombinant,one_breakpoint,KM229911,MK641862,86.875,1990,,839,,True,326.035,1.2023576803813075e-05,GPD tail fit,2005,15,KC172666,KM229911,1,True,-9.91,GPD tail fit
+SIM0032,recombinant,one_breakpoint,JF831147,KM229820,87.897,1591,,1238,,True,242.872,1.6607276391815652e-15,GPD tail fit,1784,193,JF831147,KM229912,1,True,-19.77,GPD tail fit
+SIM0033,recombinant,one_breakpoint,KM229768,KM377669,88.083,2171,,658,,False,222.694,1.0,floor (GPD failed),2171,0,KM229768,KM229912,1,True,-26.3,"GPD, shape pinned to 0"
+SIM0034,recombinant,one_breakpoint,KM229879,KM229905,93.255,2454,,375,,False,207.504,1.0,floor (GPD failed),2491,37,KC172679,KM229879,1,True,-27.36,"GPD, shape pinned to 0"
+SIM0035,recombinant,one_breakpoint,KM229774,KF692356,85.184,1792,,1037,,False,358.499,1.0,floor (GPD failed),1820,28,FR687959,KM229774,1,True,-66.04,"GPD, shape pinned to 0"
+SIM0036,recombinant,one_breakpoint,KM229900,KM229866,90.635,1340,,1489,,False,239.0,1.0,floor (GPD failed),1364,24,KM229866,KM229900,2,True,-50.7,"GPD, shape pinned to 0"
+SIM0037,recombinant,one_breakpoint,KM229792,KM229776,85.076,1236,,1593,,True,381.0,6.417645281233211e-156,GPD tail fit,1254,18,KM229776,KM229790,1,True,-160.18,GPD tail fit
+SIM0038,recombinant,one_breakpoint,KM229827,AM933134,89.847,1912,,917,,True,259.0,4.315581198541895e-38,GPD tail fit,1918,6,AM933134,KM229827,2,True,-42.36,GPD tail fit
+SIM0039,recombinant,one_breakpoint,KM229769,MK641856,85.922,1898,,931,,False,344.0,1.0,floor (GPD failed),1902,4,FR687959,KM229769,1,True,-57.98,"GPD, shape pinned to 0"
+SIM0040,recombinant,one_breakpoint,KM229824,KM377672,89.596,1059,,1770,,False,220.246,1.0,floor (GPD failed),1065,6,KC172676,KM377672,1,True,-39.37,"GPD, shape pinned to 0"
+SIM0041,recombinant,one_breakpoint,AM850136,KM229772,97.394,571,,2258,,False,302.257,1.0,floor (GPD failed),2733,667,KM229782,KM229908,0,True,-22.86,"GPD, shape pinned to 0"
+SIM0042,recombinant,one_breakpoint,KM229898,KT719390,87.991,1172,,1657,,True,257.142,1.3843979456250946e-35,GPD tail fit,1176,4,KC172676,KT719390,1,True,-39.85,GPD tail fit
+SIM0043,recombinant,one_breakpoint,KM229799,KM229781,87.794,1424,,1405,,True,144.37,0.00028014024599471745,GPD tail fit,2261,837,KC172677,KM229850,0,True,-8.54,GPD tail fit
+SIM0044,recombinant,one_breakpoint,KC172675,MK116546,93.523,1026,,1803,,False,168.0,1.0,floor (GPD failed),1035,9,KC172674,KX580024,0,True,-34.44,"GPD, shape pinned to 0"
+SIM0045,recombinant,one_breakpoint,KM229907,KM229891,89.753,2399,,430,,False,332.778,1.0,floor (GPD failed),2418,19,KM229907,KM229910,1,True,-48.91,"GPD, shape pinned to 0"
+SIM0046,recombinant,one_breakpoint,PQ227336,KM229824,87.78,2454,,375,,True,358.552,8.614528181609131e-29,GPD tail fit,2491,37,KM229910,PQ227336,1,True,-33.06,GPD tail fit
+SIM0047,recombinant,one_breakpoint,KM229899,HE956705,85.552,1348,,1481,,True,360.083,1.047814592555943e-58,GPD tail fit,1358,10,HE864164,KM229899,1,True,-62.97,GPD tail fit
+SIM0048,recombinant,one_breakpoint,KY817246,AM850136,81.49,2327,,502,,False,428.211,1.0,floor (GPD failed),2327,0,AM849097,KY817246,1,True,-54.59,"GPD, shape pinned to 0"
+SIM0049,recombinant,one_breakpoint,KM229782,KM229851,88.436,1019,,1810,,True,266.752,2.351977865595947e-17,GPD tail fit,1023,4,AM849097,KM229851,1,True,-21.62,GPD tail fit
+SIM0050,recombinant,one_breakpoint,KM229850,KM229792,87.862,416,,2413,,False,277.589,1.0,floor (GPD failed),419,3,KM229792,KM229912,1,True,-46.05,"GPD, shape pinned to 0"
+SIM0051,recombinant,one_breakpoint,KM229787,KM229902,87.215,1041,,1788,,True,272.434,1.858723039527729e-39,GPD tail fit,1042,1,FR687960,KM229902,1,True,-43.72,GPD tail fit
+SIM0052,recombinant,one_breakpoint,KM229822,KM229805,98.085,1818,,1011,,False,139.609,1.0,floor (GPD failed),1820,2,KC172676,KM229910,0,True,-24.56,"GPD, shape pinned to 0"
+SIM0053,recombinant,one_breakpoint,KM229864,KM229884,98.045,1622,,1207,,True,131.272,1.1850579819858928e-05,GPD tail fit,1820,198,KC172676,KM229910,0,True,-9.92,GPD tail fit
+SIM0054,recombinant,one_breakpoint,KM229888,HE956705,85.591,2078,,751,,True,360.243,1.7571273182852732e-11,GPD tail fit,2171,93,HE864164,KM229888,1,True,-15.75,GPD tail fit
+SIM0055,recombinant,one_breakpoint,PQ227338,KM229849,87.932,2286,,543,,False,363.022,1.0,floor (GPD failed),2304,18,KM229910,PQ227338,1,True,-44.92,"GPD, shape pinned to 0"
+SIM0056,recombinant,one_breakpoint,KC172656,KC172668,90.445,2035,,794,,True,245.0,4.253031649101592e-13,GPD tail fit,2038,3,KC172656,KC172666,1,True,-17.36,GPD tail fit
+SIM0057,recombinant,one_breakpoint,KC172654,KM229867,87.893,471,,2358,,False,304.0,1.0,floor (GPD failed),497,26,FR687959,KM229867,1,True,-50.61,"GPD, shape pinned to 0"
+SIM0058,recombinant,one_breakpoint,KM229831,KM229905,93.02,2525,,304,,True,208.015,0.007266725453753469,GPD tail fit,2539,14,KC172679,KM229831,1,True,-7.13,GPD tail fit
+SIM0059,recombinant,one_breakpoint,KM229853,KF632712,89.325,2013,,816,,True,239.918,5.812273379282932e-12,GPD tail fit,2026,13,FR687960,KM229853,1,True,-16.23,GPD tail fit
+SIM0060,recombinant,one_breakpoint,KC172659,KC172676,88.517,2195,,634,,True,292.0,1.2832830937709623e-11,GPD tail fit,2195,0,KC172659,KC172676,2,True,-15.88,GPD tail fit
+SIM0061,recombinant,two_breakpoint,JF831148,KM229772,97.083,516,1128,612,,True,132.325,1.8709250503600818e-15,GPD tail fit,1346,218,KM229910,KM229911,0,True,-19.72,GPD tail fit
+SIM0062,recombinant,two_breakpoint,KM229814,MK641853,88.365,1333,1584,251,,False,59.385,1.0,empirical,2734,1150,KM229804,MN178605,0,False,-3.52,empirical
+SIM0063,recombinant,two_breakpoint,KC172655,KM229900,86.494,589,1776,1187,,False,93.913,1.0,floor (GPD failed),1784,8,FR687959,KC172677,0,True,-17.65,"GPD, shape pinned to 0"
+SIM0064,recombinant,two_breakpoint,HE610413,MN699955,82.428,1469,2037,568,,True,180.059,2.8430735094387247e-68,GPD tail fit,1470,1,HE610413,KC172674,1,True,-72.54,GPD tail fit
+SIM0065,recombinant,two_breakpoint,KC172665,KM229843,89.47,1208,2332,1124,,True,166.486,7.866123371357285e-15,GPD tail fit,1248,40,KC172665,KC172678,1,True,-19.1,GPD tail fit
+SIM0066,recombinant,two_breakpoint,KM229890,KX580024,87.81,706,929,223,,False,123.011,1.0,floor (GPD failed),1820,891,KC172676,KM229910,0,True,-22.58,"GPD, shape pinned to 0"
+SIM0067,recombinant,two_breakpoint,HG313782,KM229780,88.421,1751,2096,345,,True,66.285,3.3305457967093124e-14,GPD tail fit,1753,2,HE864164,KM229780,1,True,-18.47,GPD tail fit
+SIM0068,recombinant,two_breakpoint,KY047533,MG913384,79.529,1250,2136,886,,False,278.994,1.0,floor (GPD failed),1254,4,KY817246,LN865160,0,True,-59.7,"GPD, shape pinned to 0"
+SIM0069,recombinant,two_breakpoint,KM229791,KM229837,88.203,553,1289,736,,True,98.942,1.0389634618702082e-08,GPD tail fit,1298,9,KC172675,KC172676,0,True,-12.97,GPD tail fit
+SIM0070,recombinant,two_breakpoint,KM229792,KC172681,87.835,1296,2291,995,,True,164.033,1.2585427547640208e-15,GPD tail fit,1296,0,KC172679,KM229791,0,True,-19.89,GPD tail fit
+SIM0071,recombinant,two_breakpoint,KM229873,KY676359,88.166,1600,2081,481,,False,130.467,1.0,floor (GPD failed),1570,30,KC172676,KM229910,0,True,-23.81,"GPD, shape pinned to 0"
+SIM0072,recombinant,two_breakpoint,KC172658,KM229866,87.814,1223,2143,920,,False,177.108,1.0,floor (GPD failed),1254,31,KC172658,KC172678,1,True,-34.12,"GPD, shape pinned to 0"
+SIM0073,recombinant,two_breakpoint,MK641857,KM229912,88.302,953,2063,1110,,False,195.328,1.0,floor (GPD failed),963,10,KM229912,MK641857,2,True,-43.59,"GPD, shape pinned to 0"
+SIM0074,recombinant,two_breakpoint,JF831148,KM229820,88.053,1538,2412,874,,True,157.646,5.4405953811715954e-18,GPD tail fit,1539,1,KC172678,LN865160,0,True,-22.26,GPD tail fit
+SIM0075,recombinant,two_breakpoint,KC172678,KM377673,86.239,975,1958,983,,True,153.338,2.8424982045435387e-10,GPD tail fit,981,6,KC172678,LN865160,1,True,-14.54,GPD tail fit
+SIM0076,recombinant,two_breakpoint,KY676358,MK641858,85.25,1646,2082,436,,False,158.961,1.0,floor (GPD failed),1663,17,KC172666,LN865160,0,True,-29.84,"GPD, shape pinned to 0"
+SIM0077,recombinant,two_breakpoint,KC172665,KM229802,89.203,393,750,357,,False,150.544,1.0,floor (GPD failed),705,45,KC172664,KC172676,0,True,-23.82,"GPD, shape pinned to 0"
+SIM0078,recombinant,two_breakpoint,KM229880,MF178119,88.422,333,1264,931,,True,152.405,5.038938252964468e-05,GPD tail fit,1108,156,AM849097,KM229880,1,True,-9.29,GPD tail fit
+SIM0079,recombinant,two_breakpoint,KM229870,KC172682,90.027,1259,2206,947,,False,136.178,1.0,floor (GPD failed),1269,10,KC172679,KM229823,0,True,-25.45,"GPD, shape pinned to 0"
+SIM0080,recombinant,two_breakpoint,KM229898,KM229909,81.277,632,1744,1112,,False,203.239,1.0,floor (GPD failed),1761,17,KM229908,KM229910,0,True,-42.3,"GPD, shape pinned to 0"
+SIM0081,recombinant,two_breakpoint,KM229814,KM229785,88.162,1116,1542,426,,False,80.115,1.0,floor (GPD failed),1138,22,KM229804,KM229910,0,True,-15.33,"GPD, shape pinned to 0"
+SIM0082,recombinant,two_breakpoint,LN865163,KM229843,88.627,1275,2181,906,,True,174.414,8.054475947305956e-23,GPD tail fit,1285,10,KC172678,LN865160,0,True,-27.08,GPD tail fit
+SIM0083,recombinant,two_breakpoint,HE956705,KM229783,88.066,806,1932,1126,,True,97.177,4.331061417807806e-08,GPD tail fit,813,7,HE864164,LN865160,0,True,-12.35,GPD tail fit
+SIM0084,recombinant,two_breakpoint,JF831147,KC172669,84.943,1505,2228,723,,True,201.013,5.954160359848095e-39,GPD tail fit,1507,2,KC172666,LN865160,0,True,-43.22,GPD tail fit
+SIM0085,recombinant,two_breakpoint,KM229837,KM229912,94.247,1038,1446,408,,False,108.969,1.0,floor (GPD failed),1826,380,AM933134,KM229910,0,True,-21.79,"GPD, shape pinned to 0"
+SIM0086,recombinant,two_breakpoint,KC172666,KM229865,88.09,1361,2096,735,,False,172.419,1.0,floor (GPD failed),1363,2,KC172670,KC172678,0,True,-31.25,"GPD, shape pinned to 0"
+SIM0087,recombinant,two_breakpoint,KM229839,KM229883,98.123,794,1588,794,,True,126.209,5.64035788158548e-17,GPD tail fit,1820,232,KC172676,KM229910,0,True,-21.24,GPD tail fit
+SIM0088,recombinant,two_breakpoint,KC172666,KC172674,92.383,415,1426,1011,,True,63.548,2.5234528095422056e-07,GPD tail fit,1494,68,KC172666,KC172674,2,True,-11.59,GPD tail fit
+SIM0089,recombinant,two_breakpoint,KC172657,KT634301,82.348,780,1184,404,,False,85.931,1.0,floor (GPD failed),1206,22,HE864164,KC172660,0,True,-14.04,"GPD, shape pinned to 0"
+SIM0090,recombinant,two_breakpoint,KM229778,KM229869,88.593,1152,2067,915,,True,157.66,2.6041406714117714e-09,GPD tail fit,1254,102,KC172678,KM229779,0,True,-13.58,GPD tail fit
+SIM0091,recombinant,two_breakpoint,MK641854,KM229891,87.603,537,1377,840,,True,80.031,2.7445687360966786e-09,GPD tail fit,1376,1,KC172676,MK641854,1,True,-13.55,GPD tail fit
+SIM0092,recombinant,two_breakpoint,KM229783,KM229893,87.657,906,1891,985,,False,173.9,1.0,floor (GPD failed),915,9,KM229887,KM229910,0,True,-33.68,"GPD, shape pinned to 0"
+SIM0093,recombinant,two_breakpoint,KF176552,KM229902,87.461,1561,2143,582,,False,120.573,1.0,floor (GPD failed),1564,3,KC172679,KF176552,1,True,-18.03,"GPD, shape pinned to 0"
+SIM0094,recombinant,two_breakpoint,KM229874,MZ285898,88.321,713,1553,840,,False,97.182,1.0,floor (GPD failed),1781,228,FR687959,KM229912,0,True,-18.26,"GPD, shape pinned to 0"
+SIM0095,recombinant,two_breakpoint,KM229846,MK341739,88.797,1797,2133,336,,True,140.866,3.621388451979003e-14,GPD tail fit,1781,16,KC172666,KM229832,0,True,-18.43,GPD tail fit
+SIM0096,recombinant,two_breakpoint,KY047532,KM229910,79.14,587,1076,489,,False,151.472,1.0,floor (GPD failed),1078,2,KM229910,KY047532,2,True,-23.25,"GPD, shape pinned to 0"
+SIM0097,recombinant,two_breakpoint,KY047535,KM229885,82.55,1483,1728,245,,False,50.136,1.0,floor (GPD failed),2003,275,KC172677,KY047532,0,True,-10.47,"GPD, shape pinned to 0"
+SIM0098,recombinant,two_breakpoint,MK641861,KC172655,90.339,1010,1668,658,,False,67.262,1.0,floor (GPD failed),1017,7,FR687959,MK641860,0,True,-12.66,"GPD, shape pinned to 0"
+SIM0099,recombinant,two_breakpoint,KY047532,PQ227337,79.851,1753,2001,248,,True,172.834,2.173795059921953e-14,GPD tail fit,1582,171,FR687959,KY817246,0,True,-18.65,GPD tail fit
+SIM0100,recombinant,two_breakpoint,KM229801,KM229909,81.617,1119,1974,855,,False,180.274,1.0,floor (GPD failed),1119,0,KM229823,KM229908,0,True,-34.57,"GPD, shape pinned to 0"
+SIM0101,recombinant,two_breakpoint,KM229775,KM229830,88.064,756,1562,806,,True,166.47,2.7151219528907873e-71,GPD tail fit,702,54,KM229850,KM229910,0,True,-75.56,GPD tail fit
+SIM0102,recombinant,two_breakpoint,KY676356,KM229816,88.035,1445,2276,831,,True,166.776,3.9325769395696715e-18,GPD tail fit,1454,9,KC172678,LN865160,0,True,-22.4,GPD tail fit
+SIM0103,recombinant,two_breakpoint,KM229905,KM229791,88.282,779,1770,991,,False,101.993,1.0,floor (GPD failed),786,7,KC172666,KM229911,0,True,-19.77,"GPD, shape pinned to 0"
+SIM0104,recombinant,two_breakpoint,KF632712,KM229850,90.175,1246,1640,394,,False,84.204,1.0,floor (GPD failed),1254,8,KC172678,KM229910,0,True,-17.76,"GPD, shape pinned to 0"
+SIM0105,recombinant,two_breakpoint,MK641857,KF176552,86.089,1176,1791,615,,False,98.418,1.0,floor (GPD failed),1185,9,FR687960,MK641857,1,True,-15.32,"GPD, shape pinned to 0"
+SIM0106,recombinant,two_breakpoint,KM229864,KM229778,88.392,716,1110,394,,False,89.045,1.0,floor (GPD failed),1138,28,AM849097,KC172678,0,True,-19.37,"GPD, shape pinned to 0"
+SIM0107,recombinant,two_breakpoint,KM229831,KM229850,96.089,885,1965,1080,,True,123.389,5.236721158169911e-13,GPD tail fit,1820,145,KC172676,KM229910,0,True,-17.27,GPD tail fit
+SIM0108,recombinant,two_breakpoint,KM229768,MK641861,85.256,1616,2097,481,,True,197.554,4.055456960149953e-21,GPD tail fit,1603,13,KC172666,KM229910,0,True,-25.38,GPD tail fit
+SIM0109,recombinant,two_breakpoint,KM229900,KM229857,90.678,562,1312,750,,False,74.672,1.0,floor (GPD failed),1317,5,KM229807,KM229900,1,True,-14.58,"GPD, shape pinned to 0"
+SIM0110,recombinant,two_breakpoint,KM229876,KC172666,88.631,581,1329,748,,False,74.935,1.0,floor (GPD failed),543,38,AM849097,KC172666,1,True,-15.8,"GPD, shape pinned to 0"
+SIM0111,recombinant,two_breakpoint,MZ285898,PQ227336,89.829,1003,2123,1120,,False,147.022,1.0,floor (GPD failed),1017,14,KC172666,MZ285898,1,True,-33.25,"GPD, shape pinned to 0"
+SIM0112,recombinant,two_breakpoint,KR014247,KM229806,87.657,1740,2449,709,,False,208.651,1.0,floor (GPD failed),1750,10,KM229910,KR014247,1,True,-31.23,"GPD, shape pinned to 0"
+SIM0113,recombinant,two_breakpoint,KM229869,JX183065,88.166,961,1804,843,,False,168.581,1.0,floor (GPD failed),994,33,KC172676,KM229910,0,True,-30.31,"GPD, shape pinned to 0"
+SIM0114,recombinant,two_breakpoint,KM229883,KM229781,88.527,2285,2511,226,,True,61.494,2.996683908419922e-05,GPD tail fit,1784,501,KC172676,KM229912,0,True,-9.51,GPD tail fit
+SIM0115,recombinant,two_breakpoint,KM229885,KC172679,89.792,1836,2272,436,,False,98.156,1.0,floor (GPD failed),1981,145,KM229885,KM229910,1,True,-10.26,"GPD, shape pinned to 0"
+SIM0116,recombinant,two_breakpoint,MN178605,KM229816,81.773,1375,1794,419,,False,88.016,1.0,floor (GPD failed),1398,23,KM229816,MN178605,2,True,-11.76,"GPD, shape pinned to 0"
+SIM0117,recombinant,two_breakpoint,KM229832,KM229888,98.124,568,1442,874,,True,60.602,7.43040609194393e-08,GPD tail fit,1254,188,KC172678,KM229911,0,True,-12.12,GPD tail fit
+SIM0118,recombinant,two_breakpoint,KC172655,KM377672,86.374,840,1855,1015,,False,101.976,1.0,floor (GPD failed),840,0,FR687960,KC172655,1,True,-21.64,"GPD, shape pinned to 0"
+SIM0119,recombinant,two_breakpoint,OQ923238,KM229781,89.98,419,1568,1149,,False,140.305,1.0,floor (GPD failed),1569,1,KM377673,OQ923238,1,True,-30.92,"GPD, shape pinned to 0"
+SIM0120,recombinant,two_breakpoint,KM229847,MK641860,87.898,383,1405,1022,,True,137.769,1.441190551424852e-13,GPD tail fit,1663,258,KC172666,KM229910,0,True,-17.83,GPD tail fit
+NEG0001,non_recombinant,one_breakpoint,KM377668,,92.352,,,0,181,False,81.663,1.0,floor (GPD failed),660,,KC172665,KM229910,,True,-12.34,"GPD, shape pinned to 0"
+NEG0002,non_recombinant,one_breakpoint,KY047533,,79.686,,,0,397,False,87.53,1.0,floor (GPD failed),1495,,KY817246,MN178605,,True,-17.49,"GPD, shape pinned to 0"
+NEG0003,non_recombinant,one_breakpoint,KM229800,,88.898,,,0,145,False,107.049,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-20.15,"GPD, shape pinned to 0"
+NEG0004,non_recombinant,one_breakpoint,KM229842,,88.083,,,0,236,True,97.807,3.6040468236732787e-10,GPD tail fit,1820,,KC172676,KM229910,,True,-14.43,GPD tail fit
+NEG0005,non_recombinant,one_breakpoint,MZ285898,,89.891,,,0,69,False,34.276,1.0,floor (GPD failed),2648,,HE864164,MN178605,,True,-6.59,"GPD, shape pinned to 0"
+NEG0006,non_recombinant,one_breakpoint,KM229809,,88.249,,,0,50,False,120.711,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-22.81,"GPD, shape pinned to 0"
+NEG0007,non_recombinant,one_breakpoint,KM229770,,88.57,,,0,122,True,140.867,2.1291771658200734e-05,GPD tail fit,2046,,KC172679,LN865159,,True,-9.66,GPD tail fit
+NEG0008,non_recombinant,one_breakpoint,JF831148,,88.318,,,0,51,True,101.522,6.564665399390583e-09,GPD tail fit,1346,,KM229910,KM229911,,True,-13.17,GPD tail fit
+NEG0009,non_recombinant,one_breakpoint,LN865161,,91.925,,,0,158,False,55.481,1.0,floor (GPD failed),1341,,KM229910,KY817246,,True,-9.01,"GPD, shape pinned to 0"
+NEG0010,non_recombinant,one_breakpoint,MW407988,,88.365,,,0,132,True,31.228,0.0037947423980461414,GPD tail fit,2710,,AM933134,KM229908,,True,-7.41,GPD tail fit
+NEG0011,non_recombinant,one_breakpoint,KM229863,,88.36,,,0,150,True,60.633,6.70089886678514e-10,GPD tail fit,1820,,KC172676,KM229912,,True,-14.16,GPD tail fit
+NEG0012,non_recombinant,one_breakpoint,AM933134,,86.056,,,0,132,True,52.476,4.208474167284091e-09,GPD tail fit,1498,,KM229912,KY817246,,True,-13.37,GPD tail fit
+NEG0013,non_recombinant,one_breakpoint,KT634301,,82.341,,,0,105,True,58.922,0.00012487956346448543,GPD tail fit,112,,KY676351,KY817246,,True,-8.89,GPD tail fit
+NEG0014,non_recombinant,one_breakpoint,MK641863,,90.257,,,0,176,False,32.294,0.655668368914039,GPD tail fit,1296,,KM229911,KY817246,,False,-5.17,GPD tail fit
+NEG0015,non_recombinant,one_breakpoint,KC172667,,88.286,,,0,36,False,57.25,1.0,empirical,2708,,KM229908,MK641863,,False,-3.52,empirical
+NEG0016,non_recombinant,one_breakpoint,KM229854,,89.988,,,0,48,True,119.435,5.620762946795439e-17,GPD tail fit,1820,,KC172676,KM229910,,True,-21.24,GPD tail fit
+NEG0017,non_recombinant,one_breakpoint,OR360839,,83.327,,,0,86,False,83.691,0.2149475017093882,GPD tail fit,2419,,AM849097,OR360838,,False,-5.66,GPD tail fit
+NEG0018,non_recombinant,one_breakpoint,PQ227336,,86.531,,,0,143,True,31.853,4.59739787423596e-09,GPD tail fit,1296,,KM229911,KY817246,,True,-13.33,GPD tail fit
+NEG0019,non_recombinant,one_breakpoint,KT719390,,88.064,,,0,278,False,94.279,1.0,floor (GPD failed),1346,,KM229910,KM229911,,True,-17.98,"GPD, shape pinned to 0"
+NEG0020,non_recombinant,one_breakpoint,KX580024,,87.721,,,0,228,True,34.548,0.0003378302945377668,GPD tail fit,2692,,HE864164,MN178605,,True,-8.46,GPD tail fit
+NEG0021,non_recombinant,one_breakpoint,KC172673,,88.74,,,0,146,False,30.953,1.0,floor (GPD failed),2719,,HE864164,KM229908,,False,-5.6,"GPD, shape pinned to 0"
+NEG0022,non_recombinant,one_breakpoint,KM229832,,89.377,,,0,222,True,64.896,5.868123265080628e-26,GPD tail fit,1784,,KC172676,KM229912,,True,-30.22,GPD tail fit
+NEG0023,non_recombinant,one_breakpoint,KM229826,,96.639,,,0,67,False,120.1,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-22.15,"GPD, shape pinned to 0"
+NEG0024,non_recombinant,one_breakpoint,LN865162,,86.609,,,0,184,False,47.532,1.0,empirical,112,,KM377671,KY047532,,False,-3.7,empirical
+NEG0025,non_recombinant,one_breakpoint,KM229879,,96.6,,,0,71,True,128.488,4.0982215949580384e-10,GPD tail fit,1820,,KC172676,KM229910,,True,-14.38,GPD tail fit
+NEG0026,non_recombinant,one_breakpoint,KM229798,,98.359,,,0,35,False,64.642,1.0,floor (GPD failed),1784,,KC172676,KM229912,,True,-12.98,"GPD, shape pinned to 0"
+NEG0027,non_recombinant,one_breakpoint,MK641862,,88.596,,,0,226,False,37.128,1.0,empirical,2709,,KM229908,MK641863,,False,-2.72,empirical
+NEG0028,non_recombinant,one_breakpoint,KM229829,,98.007,,,0,47,True,58.946,2.1541416982942793e-08,GPD tail fit,1254,,KC172678,KM229911,,True,-12.66,GPD tail fit
+NEG0029,non_recombinant,one_breakpoint,KM229911,,94.259,,,0,31,True,123.849,1.1240865021436686e-20,GPD tail fit,1224,,KC172679,KM229785,,True,-24.94,GPD tail fit
+NEG0030,non_recombinant,one_breakpoint,KY047533,,81.191,,,0,115,True,124.982,2.6448038737991283e-09,GPD tail fit,1495,,KY817246,MN178605,,True,-13.57,GPD tail fit
+NEG0031,non_recombinant,one_breakpoint,KM229911,,86.875,,,0,64,True,124.126,1.998340811382783e-08,GPD tail fit,1161,,KC172679,KM229774,,True,-12.69,GPD tail fit
+NEG0032,non_recombinant,one_breakpoint,JF831147,,87.897,,,0,108,False,109.144,1.0,floor (GPD failed),1346,,KM229910,KM229911,,True,-24.58,"GPD, shape pinned to 0"
+NEG0033,non_recombinant,one_breakpoint,KM229768,,88.083,,,0,49,False,123.183,1.0,floor (GPD failed),1826,,KM229910,KM229911,,True,-24.18,"GPD, shape pinned to 0"
+NEG0034,non_recombinant,one_breakpoint,KM229879,,93.255,,,0,34,True,122.103,5.672531010507785e-07,GPD tail fit,1820,,KC172676,KM229910,,True,-11.24,GPD tail fit
+NEG0035,non_recombinant,one_breakpoint,KM229774,,85.184,,,0,108,False,135.479,1.0,floor (GPD failed),1603,,KM229910,KM229911,,True,-28.63,"GPD, shape pinned to 0"
+NEG0036,non_recombinant,one_breakpoint,KM229900,,90.635,,,0,104,True,59.674,4.929223380270487e-14,GPD tail fit,1768,,KC172676,KC172677,,True,-18.3,GPD tail fit
+NEG0037,non_recombinant,one_breakpoint,KM229792,,85.076,,,0,197,True,110.379,3.520668000463775e-11,GPD tail fit,1206,,KC172666,KC172674,,True,-15.44,GPD tail fit
+NEG0038,non_recombinant,one_breakpoint,KM229827,,89.847,,,0,84,True,109.766,2.030925156901086e-08,GPD tail fit,1820,,KC172676,KM229910,,True,-12.68,GPD tail fit
+NEG0039,non_recombinant,one_breakpoint,KM229769,,85.922,,,0,76,True,150.667,7.076554952814706e-05,GPD tail fit,2046,,KC172679,LN865159,,True,-9.14,GPD tail fit
+NEG0040,non_recombinant,one_breakpoint,KM229824,,89.596,,,0,157,True,98.004,2.8573137085627124e-15,GPD tail fit,1820,,KC172676,KM229910,,True,-19.53,GPD tail fit
+NEG0041,non_recombinant,one_breakpoint,AM850136,,97.394,,,0,57,False,105.655,1.0,floor (GPD failed),1348,,KM229910,KM229911,,True,-22.74,"GPD, shape pinned to 0"
+NEG0042,non_recombinant,one_breakpoint,KM229898,,87.991,,,0,189,False,92.232,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-18.56,"GPD, shape pinned to 0"
+NEG0043,non_recombinant,one_breakpoint,KM229799,,87.794,,,0,142,False,111.1,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-21.34,"GPD, shape pinned to 0"
+NEG0044,non_recombinant,one_breakpoint,KC172675,,93.523,,,0,108,False,84.909,1.0,floor (GPD failed),1206,,FR687959,KM229792,,True,-17.58,"GPD, shape pinned to 0"
+NEG0045,non_recombinant,one_breakpoint,KM229907,,89.753,,,0,39,True,159.884,3.906633728159949e-06,GPD tail fit,79,,KM229906,MN178605,,True,-10.4,GPD tail fit
+NEG0046,non_recombinant,one_breakpoint,PQ227336,,87.78,,,0,33,False,41.912,1.0,empirical,2715,,KC172673,MN178605,,False,-3.1,empirical
+NEG0047,non_recombinant,one_breakpoint,KM229899,,85.552,,,0,180,True,108.721,2.9248935421239846e-12,GPD tail fit,1820,,KC172676,KM229910,,True,-16.52,GPD tail fit
+NEG0048,non_recombinant,one_breakpoint,KY817246,,81.49,,,0,54,False,135.419,1.0,floor (GPD failed),1468,,AM933134,KY047532,,True,-24.54,"GPD, shape pinned to 0"
+NEG0049,non_recombinant,one_breakpoint,KM229782,,88.436,,,0,181,False,122.838,1.0,floor (GPD failed),1826,,KM229910,KM229911,,True,-25.32,"GPD, shape pinned to 0"
+NEG0050,non_recombinant,one_breakpoint,KM229850,,87.862,,,0,249,False,165.299,1.0,floor (GPD failed),1781,,AM849097,KM229801,,True,-31.74,"GPD, shape pinned to 0"
+NEG0051,non_recombinant,one_breakpoint,KM229787,,87.215,,,0,202,True,46.522,6.1319804691751004e-06,GPD tail fit,1346,,KM229910,KY817246,,True,-10.2,GPD tail fit
+NEG0052,non_recombinant,one_breakpoint,KM229822,,98.085,,,0,35,False,84.793,1.0,empirical,2746,,KM229804,MN178605,,False,-2.74,empirical
+NEG0053,non_recombinant,one_breakpoint,KM229864,,98.045,,,0,34,True,59.915,1.205657464846933e-05,GPD tail fit,1768,,AM933134,KM229910,,True,-9.91,GPD tail fit
+NEG0054,non_recombinant,one_breakpoint,KM229888,,85.591,,,0,66,True,125.483,1.3044424936336168e-67,GPD tail fit,1820,,KC172676,KM229910,,True,-71.88,GPD tail fit
+NEG0055,non_recombinant,one_breakpoint,PQ227338,,87.932,,,0,44,True,34.246,2.3447815884275917e-07,GPD tail fit,2639,,HE864164,MN178605,,True,-11.62,GPD tail fit
+NEG0056,non_recombinant,one_breakpoint,KC172656,,90.445,,,0,33,False,51.305,1.0,GPD tail fit,2571,,KC172654,KC172679,,False,-4.73,GPD tail fit
+NEG0057,non_recombinant,one_breakpoint,KC172654,,87.893,,,0,247,False,33.026,1.0,empirical,2650,,KC172676,KR014247,,False,-3.52,empirical
+NEG0058,non_recombinant,one_breakpoint,KM229831,,93.02,,,0,32,True,130.005,1.538710246189621e-08,GPD tail fit,1820,,KC172676,KM229910,,True,-12.8,GPD tail fit
+NEG0059,non_recombinant,one_breakpoint,KM229853,,89.325,,,0,58,True,125.941,8.504353063719635e-11,GPD tail fit,1820,,KC172676,KM229910,,True,-15.06,GPD tail fit
+NEG0060,non_recombinant,one_breakpoint,KC172659,,88.517,,,0,34,False,57.796,1.0,floor (GPD failed),2533,,KC172654,KY047534,,False,-4.55,"GPD, shape pinned to 0"
+NEG0061,non_recombinant,two_breakpoint,JF831148,,97.083,,,0,13,False,106.697,1.0,floor (GPD failed),1346,,KM229910,KM229911,,True,-21.77,"GPD, shape pinned to 0"
+NEG0062,non_recombinant,two_breakpoint,KM229814,,88.365,,,0,43,False,78.251,1.0,GPD tail fit,2734,,KM229804,MN178605,,False,-4.82,GPD tail fit
+NEG0063,non_recombinant,two_breakpoint,KC172655,,86.494,,,0,159,False,29.889,0.07361217405483539,GPD tail fit,2721,,HE864164,KM229908,,False,-6.12,GPD tail fit
+NEG0064,non_recombinant,two_breakpoint,HE610413,,82.428,,,0,91,False,98.187,1.0,floor (GPD failed),1158,,FR687960,KM229911,,True,-19.67,"GPD, shape pinned to 0"
+NEG0065,non_recombinant,two_breakpoint,KC172665,,89.47,,,0,119,True,60.803,0.005111334428480473,GPD tail fit,112,,KM377671,KY047532,,True,-7.28,GPD tail fit
+NEG0066,non_recombinant,two_breakpoint,KM229890,,87.81,,,0,20,False,126.302,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-26.45,"GPD, shape pinned to 0"
+NEG0067,non_recombinant,two_breakpoint,HG313782,,88.421,,,0,31,True,114.51,8.107363879937573e-12,GPD tail fit,119,,KM229908,KY676351,,True,-16.08,GPD tail fit
+NEG0068,non_recombinant,two_breakpoint,KY047533,,79.529,,,0,160,False,122.896,1.0,floor (GPD failed),1495,,KY817246,MN178605,,True,-22.77,"GPD, shape pinned to 0"
+NEG0069,non_recombinant,two_breakpoint,KM229791,,88.203,,,0,64,False,114.049,1.0,floor (GPD failed),1206,,KC172666,KC172674,,True,-24.79,"GPD, shape pinned to 0"
+NEG0070,non_recombinant,two_breakpoint,KM229792,,87.835,,,0,96,True,119.385,2.400249555169948e-10,GPD tail fit,1206,,KC172666,KC172674,,True,-14.61,GPD tail fit
+NEG0071,non_recombinant,two_breakpoint,KM229873,,88.166,,,0,57,True,124.364,6.798747828428899e-16,GPD tail fit,1820,,KC172676,KM229910,,True,-20.16,GPD tail fit
+NEG0072,non_recombinant,two_breakpoint,KC172658,,87.814,,,0,126,False,33.652,0.26894506238957494,GPD tail fit,1382,,KM229911,KY817246,,False,-5.56,GPD tail fit
+NEG0073,non_recombinant,two_breakpoint,MK641857,,88.302,,,0,132,False,29.896,1.0,GPD tail fit,1296,,KM229911,KY817246,,False,-4.59,GPD tail fit
+NEG0074,non_recombinant,two_breakpoint,JF831148,,88.053,,,0,86,False,102.528,1.0,floor (GPD failed),1346,,KM229910,KM229911,,True,-24.01,"GPD, shape pinned to 0"
+NEG0075,non_recombinant,two_breakpoint,KC172678,,86.239,,,0,135,True,45.841,0.018703889150206404,GPD tail fit,201,,KC172679,KM229843,,True,-6.72,GPD tail fit
+NEG0076,non_recombinant,two_breakpoint,KY676358,,85.25,,,0,55,True,106.76,8.930267750549898e-09,GPD tail fit,1346,,KM229910,KM229911,,True,-13.04,GPD tail fit
+NEG0077,non_recombinant,two_breakpoint,KC172665,,89.203,,,0,43,True,59.053,8.970721979935346e-08,GPD tail fit,660,,AM849097,KC172664,,True,-12.04,GPD tail fit
+NEG0078,non_recombinant,two_breakpoint,KM229880,,88.422,,,0,98,True,114.044,2.3180082874704188e-24,GPD tail fit,1820,,KC172676,KM229910,,True,-28.63,GPD tail fit
+NEG0079,non_recombinant,two_breakpoint,KM229870,,90.027,,,0,112,True,55.968,7.364350956087082e-10,GPD tail fit,1784,,KC172676,KM229912,,True,-14.12,GPD tail fit
+NEG0080,non_recombinant,two_breakpoint,KM229898,,81.277,,,0,192,True,106.397,1.1455746766242663e-07,GPD tail fit,1820,,KC172676,KM229910,,True,-11.93,GPD tail fit
+NEG0081,non_recombinant,two_breakpoint,KM229814,,88.162,,,0,65,False,91.391,0.2425042264262793,GPD tail fit,2734,,KM229804,KY817246,,False,-5.61,GPD tail fit
+NEG0082,non_recombinant,two_breakpoint,LN865163,,88.627,,,0,123,True,87.832,4.811324491699789e-19,GPD tail fit,1346,,KM229910,KM229911,,True,-23.31,GPD tail fit
+NEG0083,non_recombinant,two_breakpoint,HE956705,,88.066,,,0,114,True,77.619,0.00268579016248764,GPD tail fit,112,,KY676351,KY817246,,True,-7.56,GPD tail fit
+NEG0084,non_recombinant,two_breakpoint,JF831147,,84.943,,,0,85,True,109.144,2.47947436462573e-07,GPD tail fit,1346,,KM229910,KM229911,,True,-11.6,GPD tail fit
+NEG0085,non_recombinant,two_breakpoint,KM229837,,94.247,,,0,38,True,118.834,2.3181427637749938e-07,GPD tail fit,1820,,KC172676,KM229910,,True,-11.63,GPD tail fit
+NEG0086,non_recombinant,two_breakpoint,KC172666,,88.09,,,0,97,False,31.022,1.0,floor (GPD failed),1296,,KM229911,KY817246,,False,-5.83,"GPD, shape pinned to 0"
+NEG0087,non_recombinant,two_breakpoint,KM229839,,98.123,,,0,6,True,124.979,2.6378136038481053e-23,GPD tail fit,1820,,KC172676,KM229910,,True,-27.57,GPD tail fit
+NEG0088,non_recombinant,two_breakpoint,KC172666,,92.383,,,0,86,True,32.98,0.002506949890352527,GPD tail fit,1296,,KM229911,KY817246,,True,-7.59,GPD tail fit
+NEG0089,non_recombinant,two_breakpoint,KC172657,,82.348,,,0,66,False,34.012,1.0,floor (GPD failed),2692,,HE864164,MN178605,,True,-6.66,"GPD, shape pinned to 0"
+NEG0090,non_recombinant,two_breakpoint,KM229778,,88.593,,,0,122,False,119.816,1.0,floor (GPD failed),1603,,KM229910,KM229911,,True,-27.13,"GPD, shape pinned to 0"
+NEG0091,non_recombinant,two_breakpoint,MK641854,,87.603,,,0,82,False,66.665,1.0,empirical,2411,,KC172654,KY047534,,False,-3.7,empirical
+NEG0092,non_recombinant,two_breakpoint,KM229783,,87.657,,,0,125,True,140.613,6.516898303909207e-14,GPD tail fit,2046,,KC172679,LN865159,,True,-18.18,GPD tail fit
+NEG0093,non_recombinant,two_breakpoint,KF176552,,87.461,,,0,60,False,65.636,1.0,floor (GPD failed),1326,,KM229910,KY817246,,True,-12.59,"GPD, shape pinned to 0"
+NEG0094,non_recombinant,two_breakpoint,KM229874,,88.321,,,0,102,False,62.351,1.0,floor (GPD failed),1784,,KC172676,KM229912,,True,-12.3,"GPD, shape pinned to 0"
+NEG0095,non_recombinant,two_breakpoint,KM229846,,88.797,,,0,38,False,62.351,1.0,floor (GPD failed),1784,,KC172676,KM229912,,True,-12.88,"GPD, shape pinned to 0"
+NEG0096,non_recombinant,two_breakpoint,KY047532,,79.14,,,0,101,False,129.478,1.0,floor (GPD failed),1495,,KY817246,MN178605,,True,-23.1,"GPD, shape pinned to 0"
+NEG0097,non_recombinant,two_breakpoint,KY047535,,82.55,,,0,23,False,52.747,1.0,floor (GPD failed),2003,,KC172677,KY047532,,True,-9.99,"GPD, shape pinned to 0"
+NEG0098,non_recombinant,two_breakpoint,MK641861,,90.339,,,0,60,False,49.575,0.40568883198546846,GPD tail fit,2198,,KC172667,KC172674,,False,-5.38,GPD tail fit
+NEG0099,non_recombinant,two_breakpoint,KY047532,,79.851,,,0,46,False,118.384,1.0,floor (GPD failed),1495,,KY817246,MN178605,,True,-20.06,"GPD, shape pinned to 0"
+NEG0100,non_recombinant,two_breakpoint,KM229801,,81.617,,,0,134,True,62.033,6.140796749481833e-07,GPD tail fit,1768,,AM933134,KM229910,,True,-11.2,GPD tail fit
+NEG0101,non_recombinant,two_breakpoint,KM229775,,88.064,,,0,116,True,232.603,3.2519731766278145e-05,GPD tail fit,2733,,KM229782,KM229908,,True,-9.48,GPD tail fit
+NEG0102,non_recombinant,two_breakpoint,KY676356,,88.035,,,0,107,False,112.348,1.0,floor (GPD failed),1346,,KM229910,KM229911,,True,-23.41,"GPD, shape pinned to 0"
+NEG0103,non_recombinant,two_breakpoint,KM229905,,88.282,,,0,99,True,78.371,8.225000143228921e-07,GPD tail fit,1254,,KM229911,KY817246,,True,-11.08,GPD tail fit
+NEG0104,non_recombinant,two_breakpoint,KF632712,,90.175,,,0,53,True,51.635,3.296930827977252e-05,GPD tail fit,1341,,KM229910,KY817246,,True,-9.47,GPD tail fit
+NEG0105,non_recombinant,two_breakpoint,MK641857,,86.089,,,0,79,False,30.481,0.3205566529778794,GPD tail fit,1296,,KM229911,KY817246,,False,-5.48,GPD tail fit
+NEG0106,non_recombinant,two_breakpoint,KM229864,,88.392,,,0,47,True,60.874,1.4882937543262123e-06,GPD tail fit,1768,,AM933134,KM229910,,True,-10.82,GPD tail fit
+NEG0107,non_recombinant,two_breakpoint,KM229831,,96.089,,,0,27,False,121.307,1.0,floor (GPD failed),1820,,KC172676,KM229910,,True,-22.31,"GPD, shape pinned to 0"
+NEG0108,non_recombinant,two_breakpoint,KM229768,,85.256,,,0,54,True,122.916,1.2739811451297109e-08,GPD tail fit,1826,,KM229910,KM229911,,True,-12.89,GPD tail fit
+NEG0109,non_recombinant,two_breakpoint,KM229900,,90.678,,,0,79,False,57.881,1.0,floor (GPD failed),1768,,KC172676,KC172677,,True,-10.98,"GPD, shape pinned to 0"
+NEG0110,non_recombinant,two_breakpoint,KM229876,,88.631,,,0,68,False,54.877,1.0,floor (GPD failed),1826,,AM933134,KM229910,,True,-11.22,"GPD, shape pinned to 0"
+NEG0111,non_recombinant,two_breakpoint,MZ285898,,89.829,,,0,100,False,38.81,1.0,empirical,161,,KY817246,MZ285898,,False,-2.43,empirical
+NEG0112,non_recombinant,two_breakpoint,KR014247,,87.657,,,0,74,False,31.693,0.15499222597387466,GPD tail fit,2710,,AM933134,KM229908,,False,-5.8,GPD tail fit
+NEG0113,non_recombinant,two_breakpoint,KM229869,,88.166,,,0,110,True,123.659,2.221483609908072e-15,GPD tail fit,1820,,KC172676,KM229910,,True,-19.64,GPD tail fit
+NEG0114,non_recombinant,two_breakpoint,KM229883,,88.527,,,0,9,False,68.087,1.0,empirical,115,,KM229887,KY047532,,False,-3.3,empirical
+NEG0115,non_recombinant,two_breakpoint,KM229885,,89.792,,,0,35,True,187.699,2.6699969846142557e-10,GPD tail fit,2442,,KM229850,KM229910,,True,-14.56,GPD tail fit
+NEG0116,non_recombinant,two_breakpoint,MN178605,,81.773,,,0,52,False,25.605,0.2714468006078055,GPD tail fit,1221,,KM229908,KY047534,,False,-5.56,GPD tail fit
+NEG0117,non_recombinant,two_breakpoint,KM229832,,98.124,,,0,4,True,64.402,0.00020098026938337416,GPD tail fit,1784,,KC172676,KM229912,,True,-8.69,GPD tail fit
+NEG0118,non_recombinant,two_breakpoint,KC172655,,86.374,,,0,132,False,28.115,0.41065731633386654,GPD tail fit,2029,,AM933134,KC172677,,False,-5.38,GPD tail fit
+NEG0119,non_recombinant,two_breakpoint,OQ923238,,89.98,,,0,121,True,47.826,9.642109299355477e-06,GPD tail fit,1341,,KM229910,KY817246,,True,-10.01,GPD tail fit
+NEG0120,non_recombinant,two_breakpoint,KM229847,,87.898,,,0,121,True,116.711,1.5871333996185712e-11,GPD tail fit,1820,,KC172676,KM229910,,True,-15.79,GPD tail fit

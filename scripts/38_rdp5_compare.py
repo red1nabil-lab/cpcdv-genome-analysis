@@ -1,13 +1,21 @@
 #!/usr/bin/env python
 """Step 38: compare the step 29 maximum chi-square calls with an RDP5 run.
 
-Reads the event table exported from RDP5 after running the 47-sequence subset written
-by step 37, and compares it with step 29's own calls on the same alignment.  Reports
-three things separately, because they are three different questions:
+    python 38_rdp5_compare.py full      the 267-genome alignment (primary)
+    python 38_rdp5_compare.py subset    the 47-genome subset from step 37
 
-  detection  - does RDP5 flag the same genomes as recombinant
+Reads the event table exported from RDP5, and compares it with step 29's calls on the
+same alignment.  Reports three things separately, because they are three different
+questions:
+
+  detection  - does RDP5 flag the same genomes as carrying recombination signal
   breakpoint - how far apart are the inferred breakpoints, in alignment columns
   parents    - does RDP5 pick the same donor pair
+
+Maximum chi-square tests a triplet for mosaic structure and does not establish which of
+the three sequences acquired it, so a genome step 29 nominates as a candidate may be
+named by RDP5 as a parent of the same event.  Those cases are counted separately from
+genuine absences.
 
 Breakpoint distances are circular: the alignment is an origin-normalised circular
 genome, so column 1 and column 2829 are adjacent.
@@ -22,11 +30,20 @@ AN = DATA_DIR
 ALN_LEN = 2829
 METHODS = ["RDP", "GENECONV", "Bootscan", "Maxchi", "Chimaera", "SiSscan",
            "PhylPro", "LARD", "3Seq"]
+MODE = (sys.argv[1] if len(sys.argv) > 1 else "full").lower()
+CFG = {
+    "full":   ("39_rdp5_full267_events.csv", "39_rdp5_full267_comparison.csv",
+               "all 267 genomes"),
+    "subset": ("38_rdp5_subset_events.csv", "38_rdp5_comparison.csv",
+               "the 47-genome subset"),
+}
+assert MODE in CFG, "mode must be 'full' or 'subset'"
+EVENTS_FILE, OUT_FILE, LABEL = CFG[MODE]
 
 
 def acc(cell):
     """Accession from an RDP5 sequence cell, with its annotation stripped."""
-    s = cell.strip()
+    s = (cell or "").strip()
     if not s:
         return None, False
     unknown = s.lower().startswith("unknown")
@@ -48,12 +65,19 @@ def circdist(a, b):
     return min(d, ALN_LEN - d)
 
 
+def median(v):
+    v = sorted(v)
+    if not v:
+        return float("nan")
+    return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+
+
 # ---- parse the RDP5 event table -------------------------------------------
-path = os.path.join(AN, "38_rdp5_subset_events.csv")
+path = os.path.join(AN, EVENTS_FILE)
 lines = open(path, encoding="utf-8-sig").read().splitlines()
 start = next(i for i, l in enumerate(lines)
              if l.lstrip().startswith("Recombination Event Number"))
-events = {}
+events, caret = {}, {}
 for row in csv.reader(lines[start + 1:]):
     if not row or not row[0].strip().isdigit():
         continue
@@ -63,6 +87,8 @@ for row in csv.reader(lines[start + 1:]):
                               "p": {}})
     if e["begin"] is None and len(row) > 3:
         e["begin"], e["end"] = col(row[2]), col(row[3])
+    if len(row) > 8 and row[1].strip():
+        caret[n] = "^" in row[8]
     for idx, key in ((8, "rec"), (9, "minor"), (10, "major")):
         if len(row) > idx:
             a, unk = acc(row[idx])
@@ -74,32 +100,38 @@ for row in csv.reader(lines[start + 1:]):
             v = row[k].strip()
             e["p"][m] = None if v.upper() == "NS" else float(v)
 
-print("RDP5 events parsed            : %d" % len(events))
-print("distinct recombinant genomes  : %d"
+print("=== RDP5 run on %s ===" % LABEL)
+print("  events                        : %d" % len(events))
+print("  distinct recombinant genomes  : %d"
       % len({a for e in events.values() for a in e["rec"]}))
-print("events with MaxChi support    : %d"
+print("  events with MaxChi support    : %d"
       % sum(1 for e in events.values() if e["p"].get("Maxchi")))
+print("  events flagged ^ (recombinant may be misidentified): %d"
+      % sum(1 for v in caret.values() if v))
+print("  events flagged ~ (may not be recombination)        : %d"
+      % sum(1 for n in events
+            if re.search(r",\s*%d~," % n, "\n".join(lines[start + 1:])) is not None))
 print()
 
 # ---- step 29 calls ---------------------------------------------------------
 mine = {r["accession"]: r for r in csv.DictReader(
     open(os.path.join(AN, "37_rdp5_expected_calls.csv"), encoding="utf-8-sig"))}
-seeds = [a for a, r in mine.items() if r["role"].startswith("seed")]
-subset = [a for a, r in mine.items() if r["role"] != "not_in_subset"]
+if MODE == "full":
+    scope = list(mine)
+else:
+    scope = [a for a, r in mine.items() if r["role"] != "not_in_subset"]
 
 rows = []
-for a in subset:
+for a in scope:
     r = mine[a]
     ev = [n for n, e in events.items() if a in e["rec"]]
     ev_mc = [n for n in ev if events[n]["p"].get("Maxchi")]
+    pev = [n for n, e in events.items()
+           if a in (e["minor"] | e["major"] | e["unknown"])]
     bp = col(r["breakpoint_aln_col"])
-    dists = []
-    for n in ev:
-        e = events[n]
-        for b in (e["begin"], e["end"]):
-            if b is not None and bp is not None:
-                dists.append((circdist(bp, b), n, b))
-    dists.sort()
+    dists = sorted((circdist(bp, b), n, b) for n in ev
+                   for b in (events[n]["begin"], events[n]["end"])
+                   if b is not None and bp is not None)
     par = {r["parent1"], r["parent2"]}
     shared = set()
     for n in ev:
@@ -107,120 +139,115 @@ for a in subset:
         shared |= par & (e["minor"] | e["major"] | e["unknown"])
     rows.append({
         "accession": a, "role": r["role"], "strain": r["strain"],
-        "mine_significant": r["significant"],
-        "mine_maxchi": r["maxchi"], "mine_breakpoint_col": r["breakpoint_aln_col"],
+        "mine_significant": r["significant"], "mine_maxchi": r["mine_maxchi"]
+        if "mine_maxchi" in r else r["maxchi"],
+        "mine_breakpoint_col": r["breakpoint_aln_col"],
         "mine_parent1": r["parent1"], "mine_parent2": r["parent2"],
-        "rdp5_events": ";".join(str(n) for n in sorted(ev)),
+        "rdp5_recombinant_in_events": ";".join(str(n) for n in sorted(ev)),
+        "rdp5_parent_in_events": ";".join(str(n) for n in sorted(pev)),
         "rdp5_recombinant": bool(ev),
         "rdp5_maxchi_support": bool(ev_mc),
+        "rdp5_any_role": bool(ev or pev),
         "rdp5_nearest_breakpoint_col": dists[0][2] if dists else "",
         "breakpoint_distance_cols": dists[0][0] if dists else "",
-        "rdp5_parent_in_events": ";".join(
-            str(n) for n, e in sorted(events.items())
-            if a in (e["minor"] | e["major"] | e["unknown"])),
         "parents_shared_with_rdp5": len(shared),
         "shared_parent_accessions": ";".join(sorted(shared)),
     })
 
-out = os.path.join(AN, "38_rdp5_comparison.csv")
-with open(out, "w", newline="", encoding="utf-8") as fh:
+with open(os.path.join(AN, OUT_FILE), "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
-    for x in sorted(rows, key=lambda x: (x["role"], -float(x["mine_maxchi"]))):
+    for x in sorted(rows, key=lambda x: -float(x["mine_maxchi"])):
         w.writerow(x)
 
+sig = [x for x in rows if x["mine_significant"] == "True"]
+non = [x for x in rows if x["mine_significant"] != "True"]
+A = sum(1 for x in sig if x["rdp5_recombinant"])
+C = len(sig) - A
+D = sum(1 for x in non if x["rdp5_recombinant"])
+E = len(non) - D
 
-def tally(role):
-    sel = [x for x in rows if x["role"] == role]
-    det = [x for x in sel if x["rdp5_recombinant"]]
-    mc = [x for x in sel if x["rdp5_maxchi_support"]]
-    return sel, det, mc
+
+def fisher(a, b, c, d):
+    from math import comb
+    tot, r1, r2, c1 = a + b + c + d, a + b, c + d, a + c
+
+    def pt(x):
+        return comb(r1, x) * comb(r2, c1 - x) / comb(tot, c1)
+    p0 = pt(a)
+    return sum(pt(x) for x in range(max(0, c1 - r2), min(r1, c1) + 1)
+               if pt(x) <= p0 + 1e-12)
 
 
-print("=== detection agreement (the 25 seed candidates) ===")
-for role, label in (("seed_significant", "step 29 significant  (n=15)"),
-                    ("seed_nonsignificant", "step 29 not significant (n=10)")):
-    sel, det, mc = tally(role)
-    print("  %-32s RDP5 recombinant %2d/%2d   with MaxChi support %2d/%2d"
-          % (label, len(det), len(sel), len(mc), len(sel)))
-sel, det, mc = tally("parent_only")
-print("  %-32s RDP5 recombinant %2d/%2d   with MaxChi support %2d/%2d"
-      % ("parent-only members (n=22)", len(det), len(sel), len(mc), len(sel)))
+print("=== detection agreement ===")
+print("                          RDP5 recombinant   not")
+print("  step 29 significant  %10d %9d   (n=%d)" % (A, C, len(sig)))
+print("  step 29 not signif.  %10d %9d   (n=%d)" % (D, E, len(non)))
+print("  Fisher exact, two-sided: p = %.4g" % fisher(A, C, D, E))
+print("  with MaxChi support specifically: %d/%d significant, %d/%d not"
+      % (sum(1 for x in sig if x["rdp5_maxchi_support"]), len(sig),
+         sum(1 for x in non if x["rdp5_maxchi_support"]), len(non)))
 
-print("\n=== breakpoint agreement (seeds RDP5 also calls recombinant) ===")
-d = sorted(x["breakpoint_distance_cols"] for x in rows
-           if x["role"].startswith("seed") and x["breakpoint_distance_cols"] != "")
+print("\n=== the step 29 calls RDP5 does not call recombinant ===")
+miss = [x for x in sig if not x["rdp5_recombinant"]]
+aspar = [x for x in miss if x["rdp5_parent_in_events"]]
+print("  %d of %d significant calls are not RDP5 recombinants" % (len(miss), len(sig)))
+print("    named by RDP5 as a PARENT of an event instead: %d" % len(aspar))
+print("    absent from the RDP5 table entirely          : %d" % (len(miss) - len(aspar)))
+print("  subset/scope members absent from the table altogether: %d"
+      % sum(1 for x in rows if not x["rdp5_any_role"]))
+
+print("\n=== breakpoint agreement (genomes called by both) ===")
+d = [x["breakpoint_distance_cols"] for x in rows
+     if x["mine_significant"] == "True" and x["breakpoint_distance_cols"] != ""]
 if d:
-    med = d[len(d) // 2] if len(d) % 2 else (d[len(d) // 2 - 1] + d[len(d) // 2]) / 2
-    print("  n = %d   median %.0f cols   min %d   max %d" % (len(d), med, d[0], d[-1]))
+    print("  n = %d   median %.0f cols   min %d   max %d"
+          % (len(d), median(d), min(d), max(d)))
     for thr in (10, 25, 50, 100, 200):
-        print("    within %3d columns: %2d/%2d" % (thr, sum(1 for x in d if x <= thr), len(d)))
+        print("    within %3d columns: %3d/%d (%.0f%%)"
+              % (thr, sum(1 for x in d if x <= thr), len(d),
+                 100.0 * sum(1 for x in d if x <= thr) / len(d)))
 
-print("\n=== where the four unmatched significant seeds do appear ===")
-for x in rows:
-    if x["role"] == "seed_significant" and not x["rdp5_recombinant"]:
-        print("  %-10s strain %-4s MaxChi %8s   named by RDP5 as a PARENT in events %s"
-              % (x["accession"], x["strain"], x["mine_maxchi"],
-                 x["rdp5_parent_in_events"] or "none"))
-nowhere = [x["accession"] for x in rows
-           if not x["rdp5_recombinant"] and not x["rdp5_parent_in_events"]]
-print("  subset members absent from the RDP5 table entirely: %d" % len(nowhere))
-caret = sum(1 for l in open(path, encoding="utf-8-sig") if ",^" in l)
-tilde = sum(1 for l in open(path, encoding="utf-8-sig")
-            if re.search(r",\s*\d+~,", l))
-print("  RDP5 events whose recombinant may be misidentified (^ flag): %d" % caret)
-print("  RDP5 events flagged as possibly non-recombinant (~ flag)  : %d" % tilde)
-
-# ---- RDP5's own confidence in the direction of each event ----------------
-# RDP5's recombinant-identification suite scores each sequence of a tested triplet;
-# the margin between the designated recombinant and the best-scoring parent is how
-# firmly RDP5 holds that the event runs in the direction it reports.
-rid_path = os.path.join(AN, "38_rdp5_subset_recidtests.csv")
-if os.path.exists(rid_path):
-    rid = {}
-    for r in csv.DictReader(open(rid_path, encoding="utf-8-sig")):
-        n = int(r["Event#"].strip())
-        rid.setdefault(n, {})[r["Designation"].strip()] = (
-            r["Sequence"].strip().split("_")[0], float(r[" ConsensusConsensus"]))
-    # the table's event numbers differ from the .RDP file numbers RecIDTests uses
-    rdpnum, caret = {}, {}
-    for row in csv.reader(lines[start + 1:]):
-        if row and row[0].strip().isdigit() and len(row) > 8 and row[1].strip():
-            k = int(re.sub(r"[^0-9]", "", row[1]))
-            rdpnum[int(row[0].strip())] = k
-            caret[k] = "^" in row[8]
-    margins = {}
-    for n, e in rid.items():
-        if "Recombinant" not in e:
-            continue
-        par = [v for k, v in e.items() if "Parent" in k]
-        if par:
-            margins[n] = e["Recombinant"][1] - max(p[1] for p in par)
-    fl = sorted(m for n, m in margins.items() if caret.get(n))
-    un = sorted(m for n, m in margins.items() if caret.get(n) is False)
-
-    def med(v):
-        return v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
-
-    print("\n=== RDP5's confidence in the DIRECTION of each event ===")
-    print("  consensus-score margin, recombinant over best parent:")
-    print("    events flagged ^ : n=%d  median %.1f  min %.1f" % (len(fl), med(fl), fl[0]))
-    print("    events not flagged: n=%d  median %.1f  min %.1f" % (len(un), med(un), un[0]))
-    print("  direction of the events in which the four unmatched seeds are parents:")
-    for x in rows:
-        if x["role"] == "seed_significant" and not x["rdp5_recombinant"]:
-            det = []
-            for t in x["rdp5_parent_in_events"].split(";"):
-                if t:
-                    k = rdpnum.get(int(t))
-                    det.append("ev%s margin %.1f%s" % (t, margins.get(k, float("nan")),
-                                                      " (^)" if caret.get(k) else ""))
-            print("    %-10s %s" % (x["accession"], "; ".join(det)))
-
-print("\n=== parent agreement (seeds RDP5 also calls recombinant) ===")
-sel = [x for x in rows if x["role"].startswith("seed") and x["rdp5_recombinant"]]
+print("\n=== parent agreement (genomes called by both) ===")
+sel = [x for x in rows if x["mine_significant"] == "True" and x["rdp5_recombinant"]]
 for k in (2, 1, 0):
-    print("  %d of 2 step 29 parents also named by RDP5: %2d/%2d"
+    print("  %d of 2 step 29 parents also named by RDP5: %3d/%d"
           % (k, sum(1 for x in sel if x["parents_shared_with_rdp5"] == k), len(sel)))
 
-print("\nwrote %s" % os.path.basename(out))
+# ---- regional distribution of breakpoints --------------------------------
+# This is the comparison that bears on the manuscript's breakpoint-density claim,
+# which is an aggregate statement and does not depend on per-genome labelling.
+REGIONS = [("LIR (5' portion)", 0, 181), ("V1 / movement protein", 181, 507),
+           ("V1-V2 spacer", 507, 519), ("V2 / capsid protein", 519, 1264),
+           ("SIR", 1264, 1437), ("Rep exon 1", 1437, 1859),
+           ("Rep intron", 1859, 1945), ("Rep exon 2", 1945, 2632),
+           ("LIR (3' portion)", 2632, 2829)]
+bps, evbounds = [], []
+for row in csv.reader(lines[start + 1:]):
+    if (row and row[0].strip().isdigit() and len(row) > 3 and row[1].strip()):
+        b, e = col(row[2]), col(row[3])
+        evbounds.append((int(row[0].strip()), b, e))
+        bps += [x for x in (b, e) if x is not None]
+
+print("\n=== regional distribution of RDP5 breakpoints ===")
+print("  %-22s %6s %7s %9s" % ("region", "width", "n", "per kb"))
+for name, a, b in REGIONS:
+    n = sum(1 for x in bps if a <= x < b)
+    print("  %-22s %6d %7d %9.1f" % (name, b - a, n, 1000.0 * n / (b - a)))
+print("  %-22s %6d %7d %9.1f" % ("TOTAL", ALN_LEN, len(bps),
+                                 1000.0 * len(bps) / ALN_LEN))
+lo, hi, wid = 1264, 1859, 595
+nin = sum(1 for x in bps if lo <= x < hi)
+one = sum(1 for _, b, e in evbounds
+          if (b is not None and lo <= b < hi) or (e is not None and lo <= e < hi))
+exp = 1 - (1 - wid / float(ALN_LEN)) ** 2
+print("  SIR + Rep exon 1 is %d nt, %.0f%% of the alignment" % (wid, 100.0 * wid / ALN_LEN))
+print("    RDP5 breakpoints falling there        : %d/%d = %.0f%%"
+      % (nin, len(bps), 100.0 * nin / len(bps)))
+print("    RDP5 events with >=1 boundary there   : %d/%d = %.0f%%"
+      % (one, len(evbounds), 100.0 * one / len(evbounds)))
+print("    expected if boundaries fell at random : %.0f%%" % (100 * exp))
+print("    step 29, per-genome breakpoints (Table 4): 108/136 = 79%")
+print("    step 29, distinct events (Table 4)       : 22/42 = 52%")
+
+print("\nwrote %s" % OUT_FILE)

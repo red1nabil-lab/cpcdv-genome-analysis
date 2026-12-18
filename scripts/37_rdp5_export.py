@@ -77,6 +77,11 @@ for r in sig:                                  # spread the seeds across strains
         break
 picked += nonsig[:N_NONSIG]
 
+seed_role = {}
+for r in picked:
+    seed_role[r["accession"]] = ("seed_significant" if r["significant"] == "True"
+                                 else "seed_nonsignificant")
+
 members = set()
 for r in picked:
     for k in ("accession", "parent1", "parent2"):
@@ -91,11 +96,13 @@ cols = ["accession", "strain", "country", "parent1", "parent1_strain",
         "breakpoint_aln_col", "p_perm", "p_method", "significant"]
 with open(os.path.join(AN, "37_rdp5_expected_calls.csv"), "w",
           newline="", encoding="utf-8") as fh:
-    w = csv.DictWriter(fh, fieldnames=["in_subset"] + cols, extrasaction="ignore")
+    w = csv.DictWriter(fh, fieldnames=["role"] + cols, extrasaction="ignore")
     w.writeheader()
     for r in sorted(rows, key=lambda r: -float(r["maxchi"])):
         out = {k: r[k] for k in cols}
-        out["in_subset"] = r["accession"] in members
+        a = r["accession"]
+        out["role"] = seed_role.get(
+            a, "parent_only" if a in members else "not_in_subset")
         w.writerow(out)
 
 aln_len = len(next(iter(aln.values())))

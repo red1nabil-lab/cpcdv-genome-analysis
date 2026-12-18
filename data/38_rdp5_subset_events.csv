@@ -1,0 +1,138 @@
+Table key:
+~            = It is possible that this apparent recombination signal could have been caused by an evolutionary
+               process other than recombination.
+*            = The actual breakpoint position is undetermined (it was most likely either overprinted by a subsequent 
+               recombination event or off the edges of the analysed sequence fragments).
+$            = This might not be breakpoint - it is likey the edge of a genome segment (possibly exchanged during reassortment)
+^            = The recombinant sequence may have been misidentified (one of the identified parents might be the recombinant)
+Minor Parent = Parent contributing the smaller fraction of sequence.
+Major Parent = Parent contributing the larger fraction of sequence.
+Unknown      = Only one parent and a recombinant need be in the alignment for a recombination event to be detectable.
+               The sequence listed as unknown was used to infer the existance of a missing parental sequence.
+NS           = No significant P-value was recorded for this recombination event using the particular method in question.
+
+,,,Breakpoint Positions
+,,In Alignment, ,In Recombinant Sequence, ,Relative to MN178605_T,,, , , , , , Detection Methods
+Recombination Event Number, Number In .RDP File, Begin, End,Begin, End,Begin, End, Recombinant Sequence(s), Minor Parental Sequence(s), Major Parental Sequence(s), RDP, GENECONV, Bootscan, Maxchi, Chimaera, SiSscan,PhylPro, LARD, 3Seq
+ 1 ,1, 310, 1194, 223, 1090, 219, 1084,KM229911_O,KM229906_K,AM850136_C, 3.24670271941758E-38, 8.00344680520171E-36, 1.46228041839854E-21, 1.86789842133146E-24, 2.67552051293631E-19, 8.63299009164503E-25,NS,NS, 1.57742264532716E-50,
+ 1,,,,,,,,,,AM849097_C
+
+ 2 ,2, 1786, 2730, 1663, 2501, 1554, 2397,KM229850_H,KM229771_C,KM229801_H, 2.87572532534518E-35, 7.17589289358282E-34, 5.68713202574724E-26, 1.64518997269031E-17, 1.08642104995839E-16, 1.47751607173973E-18,NS,NS, 1.45409980710182E-50,
+ 2,,,,,,,,,KM229773_C,KM229853_H
+ 2,,,,,,,,,KM229772_C,KM229855_H
+ 2,,,,,,,,,KM229782_C,
+ 2,,,,,,,,,KM229784_C,
+
+ 3 ,3, 54, 434, 24, 330, 23, 333,HE610413_unassigned,Unknown (KM229912_P),AM850136_C, 7.26792383063053E-30, 3.64692907140958E-34, 7.09474607108359E-28, 1.28608988821925E-20, 3.96439007436025E-19, 1.43485539252969E-18,NS,NS, 1.93242954643001E-47,
+ 3,,,,,,,,,Unknown(KF692356_A),
+ 3,,,,,,,,,Unknown(MK641855_A),
+ 3,,,,,,,,,Unknown(MK641849_A),
+ 3,,,,,,,,,Unknown(KC172653_A),
+ 3,,,,,,,,,Unknown(KC172654_A),
+ 3,,,,,,,,,Unknown(KR014247_A),
+ 3,,,,,,,,,Unknown(KM229791_F),
+ 3,,,,,,,,,Unknown(KC172680_K),
+ 3,,,,,,,,,Unknown(KM229906_K),
+ 3,,,,,,,,,Unknown(KM229904_K),
+ 3,,,,,,,,,Unknown(KM229907_K),
+ 3,,,,,,,,,Unknown(KM229850_H),
+ 3,,,,,,,,,Unknown(KC172676_H),
+ 3,,,,,,,,,Unknown(KM229892_H),
+ 3,,,,,,,,,Unknown(KM229801_H),
+ 3,,,,,,,,,Unknown(KM229853_H),
+ 3,,,,,,,,,Unknown(KM229855_H),
+
+ 4 ,4, 1763, 126, 1643, 89, 1532, 85,KM229910_N,KM229853_H,KM229784_C, 6.0556163546019E-31, 3.15232371694024E-29, 1.47327730939428E-28, 1.44174045410379E-18, 2.45221677294783E-18, 2.10216014486568E-21,NS,NS, 1.05970506810224E-47,
+ 4,,,,,,,,,KM229855_H,KM229771_C
+ 4,,,,,,,,,,KM229773_C
+ 4,,,,,,,,,,KM229772_C
+ 4,,,,,,,,,,KM229782_C
+
+ 5 ,5, 2726, 1183, 2492, 1079, 2393, 1073,KC172674_G,KC172654_A,KM229791_F, 1.37048910258739E-18, 5.161775126492E-15, 1.45612017405103E-11, 3.68176164423239E-11,NS, 3.09387193008572E-19,NS,NS, 1.09364308211736E-34,
+ 5,,,,,,,,,KC172670_F,
+ 5,,,,,,,,,KC172673_F,
+ 5,,,,,,,,,KC172666_F,
+ 5,,,,,,,,,KC172672_F,
+
+ 6 ,6, 1812, 496, 1693, 403, 1580, 395,KM229912_P,KM229801_H,KM229904_K, 4.36629365630796E-17, 4.74848160791908E-10, 9.24428682810347E-16, 2.43028871148378E-16, 2.89124611975395E-10, 7.38561745493962E-19,NS,NS, 1.35741359242595E-12,
+ 6,,,,,,,,,,KC172680_K
+ 6,,,,,,,,,,KM229906_K
+ 6,,,,,,,,,,KM229907_K
+
+ 7 ,10, 738, 1082, 631, 972, 631, 972,^MN178605_T,Unknown (KY047534_Q),KY047532_R, 4.61542382962118E-10, 9.65377830874914E-06, 1.10395005273351E-06, 5.55471234835317E-09, 1.75742514403137E-07, 4.03730714551965E-10,NS,NS, 8.42925729216404E-12,
+ 7,,,,,,,,,,KY817246_S
+
+ 8 ,12~, 1252, 1468, 1152, 1350, 1142, 1238,^KM229912_P,KC172680_K,KR014247_A,NS,NS,NS, 5.06752609133106E-07, 2.08949184702201E-03, 1.42148864870004E-23,NS,NS,NS,
+ 8,,,,,,,,,KY817246_S,KC172680_K
+ 8,,,,,,,,,KY047532_R,KM229906_K
+ 8,,,,,,,,,KM229908_M,KM229904_K
+ 8,,,,,,,,,,KM229907_K
+
+ 9 ,13~, 2728, 110, 2500, 72, 2395, 72,^KM229771_C,KM229908_M,KY676354_L, 1.90449465559239E-09, 2.3584481221306E-06, 4.91774460642441E-07, 2.61966808570894E-05, 1.2323237064621E-04, 1.46276214849422E-04,NS,NS, 3.59016989026628E-07,
+ 9,,,,,,,,KM229773_C,,KY676351_C
+ 9,,,,,,,,KM229772_C,,HE956705_L
+ 9,,,,,,,,,,HE864164_L
+
+ 10 ,14, 1388, 2694, 1278, 2471, 1170, 2361,^FR687960_D,Unknown (KY676354_L),AM850136_C, 2.73520629930398E-07, 1.68436678524841E-05, 1.09136322041765E-03, 7.15411060149692E-09, 7.27779262471068E-08, 4.33182175797243E-04,NS,NS, 7.4184017484491E-08,
+ 10,,,,,,,,LN865161_D,Unknown(KY676351_C),HE610413_unassigned
+ 10,,,,,,,,KM377671_D,Unknown(HE956705_L),KM229771_C
+ 10,,,,,,,,KM229788_D,Unknown(HE864164_L),KM229773_C
+ 10,,,,,,,,,,KM229772_C
+ 10,,,,,,,,,,KM229782_C
+ 10,,,,,,,,,,KM229784_C
+ 10,,,,,,,,,,AM849097_C
+
+ 11 ,17, 2180, 2652*, 1959, 2424*, 1857, 2322*,^KC172677_I,KM229904_K,KY047532_R, 1.04099093089439E-03, 2.78055910296615E-07,NS, 8.07708146626154E-08, 3.82991117256655E-07, 4.26469869011319E-16,NS,NS, 3.41015510156432E-02,
+ 11,,,,,,,,,KC172680_K,KM229908_M
+ 11,,,,,,,,,KM229906_K,
+ 11,,,,,,,,,KM229907_K,
+
+ 12 ,18, 1706*, 1788, 1596*, 1678, 1475*, 1556,KM229906_K,KC172676_H,KM229904_K,NS, 2.46299151740459E-07,NS,NS,NS, 6.48757134679459E-19,NS,NS, 8.09029721471499E-03,
+ 12,,,,,,,,,KM229801_H,
+
+ 13 ,20~, 2676, 2804*, 2344, 2448*, 2344, 2448*,MN178605_T,HE610413_unassigned,Unknown (HE864164_L), 4.6110781991367E-07, 1.51564133910043E-06,NS, 1.34389552109338E-04, 2.48458163953307E-04, 4.35541824173859E-26,NS,NS, 2.1844658659731E-06,
+ 13,,,,,,,,KY047532_R[P],KM229911_O,Unknown(KY676351_C)
+ 13,,,,,,,,KM229908_M[P],KM229782_C,Unknown(KY676354_L)
+ 13,,,,,,,,,KM229784_C,Unknown(HE956705_L)
+ 13,,,,,,,,,AM849097_C,
+ 13,,,,,,,,,AM850136_C,
+
+ 14 ,21~, 1224, 1875, 1120, 1750, 1114, 1643,^KM229904_K,KM229908_M,AM850136_C, 3.61111166705863E-03, 4.80168352092747E-05,NS, 1.50779659477346E-06, 3.33457194723522E-03, 1.94245248405512E-03,NS,NS, 1.85170630597195E-02,
+ 14,,,,,,,,KC172680_K,KY047532_R,KY676351_C
+ 14,,,,,,,,KM229906_K,,KY676354_L
+ 14,,,,,,,,KM229907_K,,HE956705_L
+ 14,,,,,,,,,,HE864164_L
+ 14,,,,,,,,,,HE610413_unassigned
+ 14,,,,,,,,,,KM229771_C
+ 14,,,,,,,,,,KM229773_C
+ 14,,,,,,,,,,KM229772_C
+ 14,,,,,,,,,,KM229782_C
+ 14,,,,,,,,,,KM229784_C
+ 14,,,,,,,,,,AM849097_C
+
+ 15 ,23, 974, 288, 876, 214, 867, 206,^KC172677_I,KM229906_K,Unknown (KC172653_A), 2.04723990020943E-03, 6.46256493803499E-03,NS, 2.49274274371188E-05, 1.54318970518752E-06, 3.17297119219026E-08,NS,NS, 6.54775319519629E-08,
+ 15,,,,,,,,,KC172680_K,Unknown(KF692356_A)
+ 15,,,,,,,,,KM229904_K,Unknown(MK641855_A)
+ 15,,,,,,,,,,Unknown(KC172654_A)
+
+ 16 ,30~, 2636, 2829, 2416, 2587, 2306, 2469,^HE864164_L,Unknown (KY047534_Q),KM229911_O, 1.09462858321907E-03,NS,NS,NS,NS, 1.87748393787232E-09,NS,NS, 1.99838563773225E-02,
+ 16,,,,,,,,KY676351_C[T],,KM229784_C
+ 16,,,,,,,,KY676354_L,,
+ 16,,,,,,,,HE956705_L,,
+
+ 17 ,39~, 1183*, 1980, 1079*, 1852, 1073*, 1748,^KC172680_K,AM849097_C,KC172676_H, 2.23941773153696E-02,NS,NS,NS,NS, 1.86238146449739E-24,NS,NS,NS,
+ 17,,,,,,,,KM229906_K,KM229782_C,
+ 17,,,,,,,,KM229904_K,KM229784_C,
+ 17,,,,,,,,KM229907_K[T],,
+
+~            = It is possible that this apparent recombination signal could have been caused by an evolutionary
+               process other than recombination.
+*            = The actual breakpoint position is undetermined (it was most likely either overprinted by a subsequent 
+               recombination event or off the edges of the analysed sequence fragments).
+$            = This might not be breakpoint - it is likey the edge of a genome segment (possibly exchanged during reassortment)
+^            = The recombinant sequence may have been misidentified (one of the identified parents might be the recombinant)
+Minor Parent = Parent contributing the smaller fraction of sequence.
+Major Parent = Parent contributing the larger fraction of sequence.
+Unknown      = Only one parent and a recombinant need be in the alignment for a recombination event to be detectable.
+               The sequence listed as unknown was used to infer the existance of a missing parental sequence.
+NS           = No significant P-value was recorded for this recombination event using the particular method in question.

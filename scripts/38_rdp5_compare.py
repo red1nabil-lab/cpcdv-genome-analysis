@@ -77,7 +77,7 @@ path = os.path.join(AN, EVENTS_FILE)
 lines = open(path, encoding="utf-8-sig").read().splitlines()
 start = next(i for i, l in enumerate(lines)
              if l.lstrip().startswith("Recombination Event Number"))
-events, caret = {}, {}
+events, caret, tilde = {}, {}, {}
 for row in csv.reader(lines[start + 1:]):
     if not row or not row[0].strip().isdigit():
         continue
@@ -89,6 +89,9 @@ for row in csv.reader(lines[start + 1:]):
         e["begin"], e["end"] = col(row[2]), col(row[3])
     if len(row) > 8 and row[1].strip():
         caret[n] = "^" in row[8]
+        # the ~ flag is attached to the "Number In .RDP File" column, not to
+        # the sequential event number, and the two numberings differ.
+        tilde[n] = "~" in row[1]
     for idx, key in ((8, "rec"), (9, "minor"), (10, "major")):
         if len(row) > idx:
             a, unk = acc(row[idx])
@@ -109,8 +112,7 @@ print("  events with MaxChi support    : %d"
 print("  events flagged ^ (recombinant may be misidentified): %d"
       % sum(1 for v in caret.values() if v))
 print("  events flagged ~ (may not be recombination)        : %d"
-      % sum(1 for n in events
-            if re.search(r",\s*%d~," % n, "\n".join(lines[start + 1:])) is not None))
+      % sum(1 for v in tilde.values() if v))
 print()
 
 # ---- step 29 calls ---------------------------------------------------------

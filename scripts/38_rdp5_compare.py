@@ -33,12 +33,12 @@ METHODS = ["RDP", "GENECONV", "Bootscan", "Maxchi", "Chimaera", "SiSscan",
 MODE = (sys.argv[1] if len(sys.argv) > 1 else "full").lower()
 CFG = {
     "full":   ("39_rdp5_full267_events.csv", "39_rdp5_full267_comparison.csv",
-               "all 267 genomes"),
+               "all 267 genomes", "39_rdp5_full267_recidtests.csv"),
     "subset": ("38_rdp5_subset_events.csv", "38_rdp5_comparison.csv",
-               "the 47-genome subset"),
+               "the 47-genome subset", "38_rdp5_subset_recidtests.csv"),
 }
 assert MODE in CFG, "mode must be 'full' or 'subset'"
-EVENTS_FILE, OUT_FILE, LABEL = CFG[MODE]
+EVENTS_FILE, OUT_FILE, LABEL, RECID_FILE = CFG[MODE]
 
 
 def acc(cell):
@@ -213,6 +213,40 @@ sel = [x for x in rows if x["mine_significant"] == "True" and x["rdp5_recombinan
 for k in (2, 1, 0):
     print("  %d of 2 step 29 parents also named by RDP5: %3d/%d"
           % (k, sum(1 for x in sel if x["parents_shared_with_rdp5"] == k), len(sel)))
+
+# ---- how firmly RDP5 holds the direction of each event -------------------
+# RDP5's recombinant-identification suite scores every sequence of a tested triplet.
+# The margin between the designated recombinant and the best-scoring parent says how
+# confident RDP5 is that the event runs the way it reports.
+rid_path = os.path.join(AN, RECID_FILE)
+if os.path.exists(rid_path):
+    rid = {}
+    for r in csv.DictReader(open(rid_path, encoding="utf-8-sig")):
+        rid.setdefault(int(r["Event#"].strip()), {})[r["Designation"].strip()] = \
+            float(r[" ConsensusConsensus"])
+    rdpnum = {}
+    for row in csv.reader(lines[start + 1:]):
+        if row and row[0].strip().isdigit() and len(row) > 8 and row[1].strip():
+            rdpnum[int(row[0].strip())] = int(re.sub(r"[^0-9]", "", row[1]))
+    flag = {rdpnum[n]: caret.get(n) for n in rdpnum if n in caret}
+    marg = {}
+    for n, e in rid.items():
+        if "Recombinant" in e:
+            par = [v for k, v in e.items() if "Parent" in k]
+            if par:
+                marg[n] = e["Recombinant"] - max(par)
+    fl = [v for n, v in marg.items() if flag.get(n)]
+    un = [v for n, v in marg.items() if flag.get(n) is False]
+    print("\n=== how firmly RDP5 holds the direction of its own events ===")
+    print("  consensus-score margin of the recombinant over the best parent")
+    if fl:
+        print("    events flagged ^  : n=%2d  median %5.1f  min %4.1f"
+              % (len(fl), median(fl), min(fl)))
+    if un:
+        print("    events not flagged: n=%2d  median %5.1f  min %4.1f"
+              % (len(un), median(un), min(un)))
+    print("    events whose direction is near a coin flip (margin < 2.0): %d of %d"
+          % (sum(1 for v in marg.values() if v < 2.0), len(marg)))
 
 # ---- regional distribution of breakpoints --------------------------------
 # This is the comparison that bears on the manuscript's breakpoint-density claim,

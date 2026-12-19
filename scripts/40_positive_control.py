@@ -1,6 +1,22 @@
 #!/usr/bin/env python
 """Step 40: positive control for the MaxChi implementation used in step 29.
 
+SUPERSEDED - READ THIS FIRST.  The negative controls built here are not negatives,
+and the false-positive rate and decision threshold this script reports are artefacts.
+They are not used anywhere in the paper and should not be quoted.  A "matched
+non-recombinant" below is a real CpCDV genome carrying extra point mutations, and a
+real genome already carries whatever mosaic structure its own history gave it; the
+substitutions barely perturb it.  Across the 120 negatives produced here the rank
+correlation between a negative's MaxChi score and the score of the genome it was
+copied from is 0.92, so the negative distribution is contaminated with genuine
+recombination signal and any threshold calibrated on it is inflated.  Step 43
+replaces this with sequences evolved down the maximum-likelihood tree, which are
+recombination-free by construction.  What remains valid here is the power side -
+detection of breakpoints this script itself inserted, which have known truth - and
+the demonstration that drove the rest of the work: that the published p-value
+discards the strongest evidence.  The script is kept, unchanged apart from this
+notice, so the error stays on the record.
+
 Reviewer 2 (comment 5) asked for validation against known examples.  The RDP5
 cross-check of steps 37-39 compares our implementation against a different
 program running a different estimator (RDP5's MaxChi is a Maynard Smith sliding

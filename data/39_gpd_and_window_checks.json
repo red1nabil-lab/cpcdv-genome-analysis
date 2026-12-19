@@ -1,0 +1,61 @@
+{
+ "window_sensitivity": [
+  {
+   "window_nt": 25,
+   "n_events": 41,
+   "hot_events": 16,
+   "hot_width": 595,
+   "ref_events": 7,
+   "ref_width": 1071,
+   "enrichment": 4.11,
+   "events_LIR (5')": 7,
+   "events_V1 / MP": 1,
+   "events_spacer": 0,
+   "events_V2 / CP": 6,
+   "events_SIR": 2,
+   "events_Rep exon 1": 14,
+   "events_intron": 0,
+   "events_Rep exon 2": 5,
+   "events_LIR (3')": 6
+  },
+  {
+   "window_nt": 50,
+   "n_events": 40,
+   "hot_events": 16,
+   "hot_width": 595,
+   "ref_events": 6,
+   "ref_width": 1071,
+   "enrichment": 4.8,
+   "events_LIR (5')": 7,
+   "events_V1 / MP": 1,
+   "events_spacer": 0,
+   "events_V2 / CP": 5,
+   "events_SIR": 3,
+   "events_Rep exon 1": 13,
+   "events_intron": 0,
+   "events_Rep exon 2": 5,
+   "events_LIR (3')": 6
+  },
+  {
+   "window_nt": 100,
+   "n_events": 40,
+   "hot_events": 15,
+   "hot_width": 595,
+   "ref_events": 7,
+   "ref_width": 1071,
+   "enrichment": 3.86,
+   "events_LIR (5')": 7,
+   "events_V1 / MP": 1,
+   "events_spacer": 0,
+   "events_V2 / CP": 6,
+   "events_SIR": 2,
+   "events_Rep exon 1": 13,
+   "events_intron": 0,
+   "events_Rep exon 2": 5,
+   "events_LIR (3')": 6
+  }
+ ],
+ "gpd_quantile_log10_error": 0.3509194375557418,
+ "permuted_false_positives": 0,
+ "permuted_tested": 40
+}

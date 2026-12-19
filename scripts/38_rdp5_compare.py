@@ -20,7 +20,7 @@ genuine absences.
 Breakpoint distances are circular: the alignment is an origin-normalised circular
 genome, so column 1 and column 2829 are adjacent.
 """
-import os, sys, csv, re
+import os, sys, csv, re, json
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -283,7 +283,18 @@ print("    RDP5 breakpoints falling there        : %d/%d = %.0f%%"
 print("    RDP5 events with >=1 boundary there   : %d/%d = %.0f%%"
       % (one, len(evbounds), 100.0 * one / len(evbounds)))
 print("    expected if boundaries fell at random : %.0f%%" % (100 * exp))
-print("    step 29, per-genome breakpoints (Table 4): 108/136 = 79%")
-print("    step 29, distinct events (Table 4)       : 22/42 = 52%")
+# step 29's own regional counts, read from step 37 rather than written out by hand, so
+# this comparison cannot drift from the table it is being compared with
+_s37 = json.load(open(os.path.join(AN, "37_breakpoint_independence.json"),
+                      encoding="utf-8"))
+_HOT = ("SIR", "Rep exon 1")
+S29_BP_IN = sum(_s37["per_genome_region"].get(k, 0) for k in _HOT)
+S29_BP_TOT = sum(_s37["per_genome_region"].values())
+S29_EV_IN = sum(_s37["per_event_region"].get(k, 0) for k in _HOT)
+S29_EV_TOT = sum(_s37["per_event_region"].values())
+print("    step 29, per-genome breakpoints (Table 5): %d/%d = %.0f%%"
+      % (S29_BP_IN, S29_BP_TOT, 100.0 * S29_BP_IN / S29_BP_TOT))
+print("    step 29, distinct events (Table 5)       : %d/%d = %.0f%%"
+      % (S29_EV_IN, S29_EV_TOT, 100.0 * S29_EV_IN / S29_EV_TOT))
 
 print("\nwrote %s" % OUT_FILE)

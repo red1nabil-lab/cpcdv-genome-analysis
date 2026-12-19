@@ -1,0 +1,95 @@
+{
+ "pooled_from": [
+  {
+   "setting": "fitted (alpha 8.0, pinv 0.4)",
+   "file": "43_null_maxchi.csv",
+   "n": 10680,
+   "median": 21.36,
+   "q99": 71.26,
+   "max": 116.59
+  },
+  {
+   "setting": "alpha 0.30, pinv 0.0",
+   "file": "43_null_a03full_maxchi.csv",
+   "n": 10680,
+   "median": 22.7,
+   "q99": 74.54,
+   "max": 143.44
+  },
+  {
+   "setting": "alpha 0.50, pinv 0.2",
+   "file": "43_null_a05full_maxchi.csv",
+   "n": 10680,
+   "median": 22.38,
+   "q99": 70.4,
+   "max": 137.03
+  },
+  {
+   "setting": "alpha 1.20, pinv 0.3",
+   "file": "43_null_a12full_maxchi.csv",
+   "n": 10680,
+   "median": 22.17,
+   "q99": 74.1,
+   "max": 142.19
+  },
+  {
+   "setting": "alpha 2.50, pinv 0.4",
+   "file": "43_null_a25full_maxchi.csv",
+   "n": 10680,
+   "median": 21.25,
+   "q99": 72.99,
+   "max": 108.58
+  }
+ ],
+ "balanced_n_per_setting": 10680,
+ "pooled_n": 53400,
+ "q99": 72.991,
+ "q99_boot_lo": 71.79148000000009,
+ "q99_boot_hi": 74.43207000000021,
+ "genomes_called_range_at_1pct": [
+  175,
+  178
+ ],
+ "thresholds": [
+  {
+   "target_fpr": 0.1,
+   "maxchi_threshold": 45.598,
+   "null_exceeding": 5372,
+   "null_n": 53400,
+   "genomes_called": 248,
+   "pct_called": 92.9
+  },
+  {
+   "target_fpr": 0.05,
+   "maxchi_threshold": 52.098,
+   "null_exceeding": 2674,
+   "null_n": 53400,
+   "genomes_called": 241,
+   "pct_called": 90.3
+  },
+  {
+   "target_fpr": 0.01,
+   "maxchi_threshold": 72.991,
+   "null_exceeding": 537,
+   "null_n": 53400,
+   "genomes_called": 178,
+   "pct_called": 66.7
+  },
+  {
+   "target_fpr": 0.005,
+   "maxchi_threshold": 83.811,
+   "null_exceeding": 275,
+   "null_n": 53400,
+   "genomes_called": 172,
+   "pct_called": 64.4
+  },
+  {
+   "target_fpr": 0.001,
+   "maxchi_threshold": 104.794,
+   "null_exceeding": 56,
+   "null_n": 53400,
+   "genomes_called": 141,
+   "pct_called": 52.8
+  }
+ ]
+}

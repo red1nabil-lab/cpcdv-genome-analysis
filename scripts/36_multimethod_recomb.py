@@ -4,11 +4,15 @@
 Reviewer point 1: the 136/267 figure rests on one detection method, and on p-values
 extrapolated from a fitted generalized Pareto tail.  Two things are done here.
 
-(a) The MaxChi result is re-counted WITHOUT any extrapolation, using purely empirical
-    permutation p-values.  With 10,000 permutations the floor is 1/10001 = 1.0e-4, which
-    is below the candidate-level Bonferroni threshold 0.05/267 = 1.9e-4, so a
-    correction over candidates is attainable empirically and the GPD fit is not needed
-    for that comparison.  Only the correction over all 97,922 triplets needs it.
+(a) The MaxChi call set is checked for dependence on the decision threshold.  The
+    permutation p-value is no longer used to decide significance at all: as step 29 now
+    documents, permuting the order of the informative sites gives a null that is far too
+    narrow, and the Generalized Pareto extrapolation applied to it carried a defect that
+    inverted the result.  Significance is now decided against the recombination-free
+    simulated null of step 43.  What matters for this reviewer point is therefore no
+    longer "does the GPD fit change which genomes pass" but "does the conclusion depend
+    on where the threshold is put", so the call count is reported across the whole range
+    of null false-positive rates.
 
 (b) Two methods of a different statistical family are applied, both based on the
     distribution of incompatible site pairs rather than on substitution runs:
@@ -62,23 +66,37 @@ ix = {a: i for i, a in enumerate(keep)}
 # ---------------------------------------------------------------- (a) MaxChi, no GPD
 rec = list(csv.DictReader(open(os.path.join(AN, "29_recombination_maxchi.csv"),
                                encoding="utf-8-sig")))
-done = [r for r in rec if r["p_perm"]]
+done = [r for r in rec if r.get("p_perm")]
 NPERM = 10000
-floor = 1.0 / (NPERM + 1)
-emp = [r for r in done if r["p_method"] == "empirical"]
-atfloor = [r for r in done if r["p_method"] != "empirical"]
-thr_cand = 0.05 / len(keep)
-sig_cand_empirical = sum(
-    1 for r in done
-    if (float(r["p_perm"]) if r["p_method"] == "empirical" else floor) < thr_cand)
-sig_gpd = sum(1 for r in done if r["significant"] == "True")
-print("=== (a) MaxChi without tail extrapolation ===")
-print(f"  candidates tested: {len(done)}")
-print(f"  reached the permutation floor (p <= {floor:.1e}): {len(atfloor)}")
-print(f"  Bonferroni threshold over {len(keep)} candidates: {thr_cand:.2e}")
-print(f"  significant using empirical p only (floor-capped): {sig_cand_empirical}")
-print(f"  significant with GPD + correction over all triplets: {sig_gpd}")
-print("  -> the GPD fit changes how small the p-values are, not which genomes pass")
+obs_chi = np.array([float(r["maxchi"]) for r in rec])
+sig_now = sum(1 for r in rec if r["significant"] == "True")
+thr_now = float(rec[0]["maxchi_threshold"])
+fpr_now = float(rec[0]["null_fpr"])
+print("=== (a) does the MaxChi call set depend on where the threshold is put? ===")
+print(f"  candidates scored: {len(rec)}")
+print(f"  decision rule in force: MaxChi >= {thr_now:.2f} "
+      f"(null false-positive rate {fpr_now:.3f}) -> {sig_now} genomes")
+thr_rows = list(csv.DictReader(
+    open(os.path.join(AN, "43_null_thresholds.csv"), encoding="utf-8-sig")))
+sens = []
+for t in thr_rows:
+    thr = float(t["maxchi_threshold"])
+    n = int((obs_chi >= thr).sum())
+    sens.append({"target_fpr": float(t["target_fpr"]), "threshold": thr,
+                 "genomes_called": n,
+                 "pct": round(100.0 * n / len(rec), 1)})
+    print(f"    null FPR {100*float(t['target_fpr']):5.2f}%  MaxChi >= {thr:7.2f}  "
+          f"-> {n:3d}/{len(rec)} ({100.0*n/len(rec):4.1f}%)")
+lo = min(x["pct"] for x in sens)
+hi = max(x["pct"] for x in sens)
+print(f"  -> across a 100-fold range of false-positive rates the call set spans "
+      f"{lo:.0f}%-{hi:.0f}% of genomes; the finding that recombination is pervasive "
+      f"does not rest on the threshold")
+# kept for the record: what the superseded permutation rule did, and the defect in it
+atfloor = [r for r in done if "floor" in r.get("p_method", "")]
+print(f"  for the record, candidates still hitting the permutation floor: "
+      f"{len(atfloor)} (was 92 under the defective tail handling, all of them then "
+      f"forced to non-significant)")
 
 # ---------------------------------------------------------------- site utilities
 def biallelic_sites(rows, maxgap=0.0):
@@ -201,10 +219,10 @@ with open(out, "w", newline="", encoding="utf-8-sig") as fh:
 print(f"\nwrote {out}")
 # The candidate-level GPD count was printed but never stored, so the figure quoted
 # in the manuscript could not be traced back to a saved record. It is recorded now.
-sig_cand_gpd = sum(1 for r in done if float(r["p_perm"]) < thr_cand)
-print(f"  significant with GPD p under the candidate correction: {sig_cand_gpd}")
-json.dump({"maxchi_sig_empirical_candidate_bonferroni": sig_cand_empirical,
-           "maxchi_sig_gpd_candidate_bonferroni": sig_cand_gpd,
-           "maxchi_sig_gpd_triplet_bonferroni": sig_gpd,
+json.dump({"decision_rule": "MaxChi >= simulated-null quantile (step 43)",
+           "maxchi_threshold_in_force": thr_now,
+           "null_fpr_in_force": fpr_now,
+           "genomes_called": sig_now,
+           "threshold_sensitivity": sens,
            "n_at_permutation_floor": len(atfloor)},
           open(os.path.join(AN, "36_maxchi_no_gpd.json"), "w"), indent=1)

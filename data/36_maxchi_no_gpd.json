@@ -1,0 +1,39 @@
+{
+ "decision_rule": "MaxChi >= simulated-null quantile (step 43)",
+ "maxchi_threshold_in_force": 72.991,
+ "null_fpr_in_force": 0.01,
+ "genomes_called": 178,
+ "threshold_sensitivity": [
+  {
+   "target_fpr": 0.1,
+   "threshold": 44.896,
+   "genomes_called": 248,
+   "pct": 92.9
+  },
+  {
+   "target_fpr": 0.05,
+   "threshold": 50.098,
+   "genomes_called": 243,
+   "pct": 91.0
+  },
+  {
+   "target_fpr": 0.01,
+   "threshold": 71.26,
+   "genomes_called": 179,
+   "pct": 67.0
+  },
+  {
+   "target_fpr": 0.005,
+   "threshold": 86.732,
+   "genomes_called": 169,
+   "pct": 63.3
+  },
+  {
+   "target_fpr": 0.001,
+   "threshold": 102.318,
+   "genomes_called": 147,
+   "pct": 55.1
+  }
+ ],
+ "n_at_permutation_floor": 0
+}

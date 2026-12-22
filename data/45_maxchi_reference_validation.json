@@ -1,0 +1,41 @@
+{
+  "chi2_arithmetic": {
+    "tables": 4987,
+    "max_relative_error_vs_scipy": 1.5984311382413802e-13
+  },
+  "perfect_step": {
+    "20": {
+      "chi2": 20.0,
+      "expected": 20.0,
+      "partition": 10
+    },
+    "40": {
+      "chi2": 40.0,
+      "expected": 40.0,
+      "partition": 20
+    },
+    "60": {
+      "chi2": 60.0,
+      "expected": 60.0,
+      "partition": 30
+    },
+    "80": {
+      "chi2": 80.0,
+      "expected": 80.0,
+      "partition": 40
+    },
+    "100": {
+      "chi2": 100.0,
+      "expected": 100.0,
+      "partition": 50
+    }
+  },
+  "loop_vs_vectorised_mismatches": 0,
+  "signal_free": {
+    "n": 2000,
+    "window": 40,
+    "median": 8.286445012787723,
+    "p95": 13.819715099715072,
+    "max": 25.6
+  }
+}

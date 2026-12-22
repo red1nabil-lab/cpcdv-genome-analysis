@@ -20,6 +20,10 @@ from cpcdv_paths import DATA_DIR  # noqa: E402
 AN = DATA_DIR
 ALN_LEN = 2829
 RDP5_VERSION = "5.93"
+S45 = json.load(open(os.path.join(AN, "45_maxchi_reference_summary.json"),
+                     encoding="utf-8"))
+S45KB = list(csv.DictReader(open(os.path.join(AN,
+                "45_maxchi_known_breakpoints.csv"), encoding="utf-8-sig")))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     AN, "Supplementary_File_S2_RDP5_crosscheck.docx")
 
@@ -185,7 +189,9 @@ def TBL(header, body, widths=None):
 
 
 doc.add_paragraph("Supplementary File S2", style="Title")
-P("Cross-check of the maximum chi-square implementation against RDP5", italic=True)
+P("Validation of the maximum chi-square implementation: a cross-check against "
+  "RDP5 and a comparison with an independent reference implementation",
+  italic=True)
 P("Genome-wide reanalysis of 267 chickpea chlorotic dwarf virus genomes shows that "
   "the strain system of Mastrevirus cicerparvi is internally inconsistent")
 doc.add_paragraph()
@@ -193,11 +199,16 @@ doc.add_paragraph()
 H("1. Purpose")
 P("Reviewer 2 asked for a validation of the maximum chi-square implementation used in "
   "Section 2.6, either against known examples or by comparison with RDP5. This file "
-  "reports the RDP5 comparison. Its outcome is largely negative and is presented as "
+  "reports both. Sections 2 to 9 report the RDP5 comparison, whose outcome is "
+  "largely negative and is presented as "
   "such: RDP5 independently confirms that recombination is pervasive in this species, "
   "but it does not reproduce the per-genome calls, the breakpoint positions, the "
   "parent assignments, or the regional concentration of breakpoints reported in "
-  "Section 3.6. Every figure below is generated directly from the committed analysis "
+  "Section 3.6. Section 10 reports the second validation, against a reference "
+  "implementation of Maynard Smith's sliding-window form of the statistic written "
+  "independently from the original specification; that comparison isolates the "
+  "estimator rather than the program, and its outcome is substantially more "
+  "favourable. Every figure below is generated directly from the committed analysis "
   "outputs by scripts/44_supplementary_S2.py in the public repository.")
 
 H("2. What was run")
@@ -317,7 +328,108 @@ P("A 47-genome subset was run through RDP5 before the full alignment, and it agr
   "recover exactly those events. The selection, not the method, produced the "
   "agreement. The full 267-genome run reported above supersedes it.")
 
-H("10. Underlying files")
+
+H("10. Validation against an independent reference implementation")
+P("The comparison in Sections 2 to 9 is between two programs. RDP5 arbitrates between "
+  "nine detection methods and reports a consensus, so when it and the present analysis "
+  "disagree, that comparison cannot by itself distinguish an error in the "
+  "implementation from a difference between two variants of maximum chi-square. The "
+  "two variants do differ. RDP5 follows Maynard Smith (1992) in computing the "
+  "chi-square inside a sliding window holding a fixed number of variable sites, with a "
+  "partition at the window centre moved one variable site at a time; the "
+  "implementation used here splits the informative-site series globally, trying every "
+  "split point with all sites on each side contributing, subject to %d sites per side."
+  % S45["min_side_step29"])
+P("To separate those two questions, a reference implementation of the sliding-window "
+  "form was written directly from the original specification, in code that shares "
+  "nothing with the analysis code, and both estimators were run over identical "
+  "informative-site series. The estimator used in the manuscript is taken directly out "
+  "of scripts/29_recombination.py for this purpose, so the comparison exercises the "
+  "published code rather than a copy of it. Because both consume the same series, the "
+  "only difference between them is windowed against global maximisation.")
+
+P("10.1 The reference implementation itself", italic=True)
+P("A yardstick is only useful if it is known to be correct, so it was checked first.")
+TBL(["Check", "Result"],
+    [["chi-square arithmetic against scipy.chi2_contingency (no continuity "
+      "correction), %d random 2x2 tables" % S45["validation"]["chi2_arithmetic"]["tables"],
+      "max relative error %.1e" % S45["validation"]["chi2_arithmetic"]["max_relative_error_vs_scipy"]],
+     ["perfect step function: chi-square must equal the window size, the analytic "
+      "maximum, with the partition on the true breakpoint",
+      "exact for all %d windows tested" % len(S45["windows_tested"])],
+     ["literal transcription of the specification against the vectorised form used in "
+      "production, 400 random series x 2 windows",
+      "%d mismatches" % S45["validation"]["loop_vs_vectorised_mismatches"]],
+     ["signal-free input (independent sites, n = 511, window %d): the statistic should "
+      "stay small" % S45["reference_window_default"],
+      "median %.1f, 95th percentile %.1f, maximum %.1f"
+      % (S45["validation"]["signal_free"]["median"],
+         S45["validation"]["signal_free"]["p95"],
+         S45["validation"]["signal_free"]["max"])],
+     ["published values regenerate from the alignment: informative-site count, maximum "
+      "chi-square and breakpoint column, all 267 candidates",
+      "%d discrepancies" % S45["reconstruction_mismatches"]]],
+    widths=[4.2, 2.3])
+
+P("10.2 Validation against known examples", italic=True)
+P("The simulated chimeras of the positive control have breakpoints that are known by "
+  "construction. On the %d one-breakpoint chimeras, error is measured as the distance "
+  "in alignment columns between the inferred and the true breakpoint."
+  % S45["known_breakpoint_n"])
+_kb = S45["known_breakpoints"]
+_order = ["global split (step 29)"] + ["window %d (Maynard Smith)" % w
+                                       for w in S45["windows_tested"]]
+TBL(["Estimator", "Median", "Mean", "within 25", "within 50", "Max"],
+    [[k, "%.1f" % _kb[k]["median"], "%.1f" % _kb[k]["mean"],
+      "%d / %d" % (_kb[k]["within_25"], _kb[k]["n"]),
+      "%d / %d" % (_kb[k]["within_50"], _kb[k]["n"]),
+      "%.0f" % _kb[k]["max"]] for k in _order if k in _kb],
+    widths=[2.2, 0.8, 0.8, 0.9, 0.9, 0.7])
+P("The two estimators are equally accurate on sequences whose answer is known, and the "
+  "global-split form used in the manuscript is at least as accurate as every window "
+  "size tested.")
+
+P("10.3 Head-to-head on the real data", italic=True)
+P("Both estimators were then run over all %d candidate triplets reported in Section "
+  "3.5. The top-ranked set is taken to be the %d genomes the manuscript calls "
+  "recombinant, and the same number is taken from the reference estimator, so that the "
+  "two sets are the same size." % (S45["n_candidates"], S45["n_called_by_step29"]))
+_hh = S45["head_to_head"]
+TBL(["Window", "Spearman rho", "Top-set overlap", "Identical breakpoint column",
+     "Breakpoint within 25 columns"],
+    [["%d sites" % w,
+      "%.3f" % _hh["window_%d" % w]["spearman_rho"],
+      "%d / %d" % (_hh["window_%d" % w]["top_set_overlap"],
+                   _hh["window_%d" % w]["top_set_size"]),
+      "%d / %d" % (_hh["window_%d" % w]["bp_identical"],
+                   _hh["window_%d" % w]["bp_n"]),
+      "%d / %d" % (_hh["window_%d" % w]["bp_within_25"],
+                   _hh["window_%d" % w]["bp_n"])]
+     for w in S45["windows_tested"]],
+    widths=[0.9, 1.1, 1.1, 1.6, 1.6])
+P("The two agree closely on where the breakpoint lies and poorly on how large the "
+  "statistic is. At the window size the RDP5 manual recommends, %d variable sites, the "
+  "two place the breakpoint in the identical alignment column in %d of the %d "
+  "candidates and within 25 columns in %d, while the top-ranked sets overlap in %d of "
+  "%d and the rank correlation is %.2f."
+  % (S45["reference_window_default"],
+     _hh["window_%d" % S45["reference_window_default"]]["bp_identical"],
+     _hh["window_%d" % S45["reference_window_default"]]["bp_n"],
+     _hh["window_%d" % S45["reference_window_default"]]["bp_within_25"],
+     _hh["window_%d" % S45["reference_window_default"]]["top_set_overlap"],
+     _hh["window_%d" % S45["reference_window_default"]]["top_set_size"],
+     _hh["window_%d" % S45["reference_window_default"]]["spearman_rho"]))
+P("That divergence is a property of the two statistics rather than a defect in either. "
+  "The windowed form is bounded above by its own window size, so it cannot exceed it "
+  "however strong the signal, and it declines as the number of informative sites rises; "
+  "the global form is unbounded and does not. The practical consequence for this "
+  "manuscript is stated in Section 4.4: which genomes carry the strongest signal "
+  "depends in part on which form of the statistic is used, so the call set should be "
+  "read as specific to the global-split form, against which the null of Section 2.6 "
+  "was simulated. The calls themselves are unaffected, and the strain-demarcation "
+  "results of Sections 3.1 to 3.4 do not rest on the recombination analysis at all.")
+
+H("11. Underlying files")
 P("All of the following are in the public repository "
   "(github.com/red1nabil-lab/cpcdv-genome-analysis):")
 for f, d in [("data/37_rdp5_full267.fas", "the alignment submitted to RDP5"),
@@ -328,6 +440,12 @@ for f, d in [("data/37_rdp5_full267.fas", "the alignment submitted to RDP5"),
               "per-genome comparison, one row per analysed genome"),
              ("scripts/37_rdp5_export.py", "builds the alignment"),
              ("scripts/38_rdp5_compare.py", "computes the comparison"),
+             ("scripts/45_maxchi_reference.py",
+              "the reference implementation and the comparison of Section 10"),
+             ("data/45_maxchi_known_breakpoints.csv",
+              "per-chimera breakpoint recovery, both estimators"),
+             ("data/45_maxchi_headtohead.csv",
+              "per-genome scores and breakpoints, both estimators"),
              ("scripts/44_supplementary_S2.py", "generates this file")]:
     P("%s - %s" % (f, d), style="List Bullet")
 

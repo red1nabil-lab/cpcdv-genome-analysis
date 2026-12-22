@@ -404,6 +404,7 @@ for W in WINDOWS:
         "spearman_rho": rho, "pearson_r": pear,
         "top_set_overlap": overlap, "top_set_size": n_sig,
         "bp_distance_median": float(np.median(bpd)),
+        "bp_identical": int((bpd == 0).sum()),
         "bp_within_25": int((bpd <= 25).sum()),
         "bp_within_50": int((bpd <= 50).sum()),
         "bp_n": int(bpd.size), "zero_scores": zeros}
